@@ -1,78 +1,60 @@
 # FAQ
 
-These are the mod author's own answers, kept in his voice.
+How do I play online?
 
----
+- https://github.com/smaTc/RemotePlayDetached
+- OR
+- https://github.com/MBaliver/cooplauncher
 
-### Doesn't this make the game much easier?
+Previously I suggested RemotePlayWhatever, but that program has since become broken due to a Steam patch.
 
-Yes, enormously so. With the general discourse with regards to difficulty as it is, I figured my
-first implementation should probably make things easier. I have now implemented menu options to
-scale the Shade's and Hornet's damage anywhere between 20% and 200%, and alternatively to change
-how much the Shade and Hornet heal themselves and each other for.
+Doesn't this make the game much easier?
 
-### Hornet can pogo off the Shade — doesn't that make a huge number of skips possible and break progression?
+- Yes, enormously so. There are menu options to scale the Shade and Hornets damage anywhere between 20% and 200%, alternatively you can change how much the Shade and Hornet heal themselves and each other for. All these options are available in the Legacy of the Abyss section of the pause menu.
 
-Yes. If you want to use the Shade pogos to go places the game doesn't expect you to go, feel
-free, but I haven't added any code to the game to balance for that or to make sure it doesn't
-break your story progression. So do so at your own risk.
+Okay, so Hornet can pogo using the shade, doesn't that make a huge number of skips possible and break progression?
 
-### How do I upgrade the Shade's damage?
+- Yes. If you want to use the Shade pogo's to go places the game doesn't expect you to go, feel free, but I haven't added any code to the game to balance for that or to make sure it doesn't break your story progression. So do so at your own risk.
 
-The Shade's damage all scales with Hornet's needle damage.
+How do I upgrade the shades damage?
 
-### How do I get new spells for the Shade?
+- The shades damage all scales with Hornet's Needle damage.
 
-Each time Hornet unlocks one of her six silk spells, you gain a spell. Once you have all three,
-it starts upgrading your spells to their abyss variants.
+How do I get new spells for the shade?
 
-### I found a bug!
+- Each time Hornet unlocks one of her six "silk" spells, you gain a spell. Once you have all three, it starts upgrading your spells to their abyss variants.
 
-Unsurprising — you're in Pharloom, they live here. Jokes aside, testing the entire game for a mod
-of this scale is frankly impossible for me to do by myself. I'll be relying on reports by users
-and will fix things as soon as I can.
+I found a bug!
 
-The quickest way to report one is the in-game `F8` hotkey — see [[Reporting a Bug]]. It captures
-the screenshot, state, logs and the last thirty seconds automatically, so I don't have to ask
-follow-up questions.
+- Unsurprising, you're in Pharloom, they live here. Jokes aside, testing the entire game for a mod of this scale is frankly impossible for me to do by myself, I'll be relying on reports by users and will fix things as soon as I can. 
 
-### Why create a whole new character rather than a second Hornet, or the Knight?
+Why create a whole new character rather than just putting in a second Hornet, or even the Knight?
 
-For local co-op that probably would have been fine, but Steam Play Together (which I first had in
-mind when designing this mod) introduces an amount of lag that would make playing a character
-with Hornet's moveset a very bad experience. Maybe in the future I'll think about adding a
-"Knight-like" skin and moveset, but for now that's very far out of scope.
+- For local co-op, that probably would have been fine, but Steam-Play-Together (What I first had in mind when designing this mod) introduces an amount of lag that would make playing a character with Hornet's move-set a very bad experience. In a future patch I intended to add an option that allows gravity to apply to the Shade, but this will always be a secondary feature.
 
-### The animations look bad! Why not just use the ones from the first game?
+Who created all the fantastic shade sprite sheets?
 
-To a degree, I did — but Hollow Knight's sprite sheets are a total mess to use when you don't
-have access to the more advanced sprite-work tools built into Unity. I'm using pure code here;
-all my animations are functionally just "make X image appear at Y coordinates for Z frames",
-strung together just barely well enough to look animated. The animation work I did manage to get
-done was probably about 50% of the time I spent working on the mod. Trust me, if I had an easier
-option that I knew about, I would have taken it.
+- Why the would be the incredibly talented TheWr13r! The exception here being the "Cozy Shade" skin, created by the amazing Shopcreeper01! Huge thanks to both of them for their permission to add their skins to the mod.
 
-### Why do all the assets look really low-res?
+Can I copy/redistrubute your mod, if I make my own changes?
 
-Because that's what I had access to. If the mod gets popular enough I'll try to get someone who
-knows what they're doing artistically to help me with it. Outside of using AI — which is simply
-not on the cards here, I refuse to intentionally be the one to turn all of Team Cherry's assets
-into training data — I don't have the knowledge or resources to remake these assets myself.
+- I'm more lax on this now, feel free to use the mod as you see fit. I do request credit be provided to TheWr13r, Shopcreeper01 and myself.
 
-### This mod is janky, it should be better!
+Did you use AI for this mod?
 
-Not a question, but even in testing I had people tease me that the mod wasn't up to the standards
-of Team Cherry or even of late Hollow Knight mods. I want to be clear: I'm working with exactly
-zero tools here. But yes, you are right, it could be better. I will be attempting to improve the
-mod in the future, because I think it's cool and I want to use it more myself.
+- For the art? No, never.
+- The mod did start as a test run about a year ago for this newfangled "Codex" I kept hearing about, so I used a lot of AI coding initially.
+To be honest, it caused more problems than it solved and I'm much better at coding now than I was then. I still use Claude Code a bit, mostly to create plans of action or basic code drafts for features that I then mostly rewrite.
 
-### Can I copy or redistribute your mod if I make my own changes?
 
-Only if you get my permission, which I'm only likely to grant to someone with a proven track
-record of modding, who will provide me credit, and who can tell me exactly what they plan to do
-with my mod — which I then need to think is a cool idea.
+Installation:
+1. Install BepInEx (https://www.nexusmods.com/hollowknightsilksong/mods/26)
+2. Unzip the contents of the mod into the "Hollow Knight Silksong" folder.
+3. Launch game
 
-### Did you use AI for this mod?
 
-For the art? No, never. But I'm a rusty coder who hadn't touched C# in 10 years prior to starting
-this project, and I used the crap out of ChatGPT to troubleshoot my code.
+Uninstallation:
+1. Delete the folder "Assets" and "LegacyoftheAbyss.dll" from \Hollow Knight Silksong\BepInEx\plugins
+2. Done. (Your Legacy of the Abyss save data will survive in the BepInEx config folder, so a reinstall of the mod will keep your save unless you delete that too.)
+
+If you want to just disable the mod without fully deleting it, just move the DLL to a different folder and move it back when you want it to work again. There's also a menu option to disable the Shade for when you're playing solo. 
