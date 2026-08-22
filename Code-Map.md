@@ -3,16 +3,12 @@
 Most of this project is a handful of very large classes declared `partial` and spread across
 several files. This page says which file holds what, so you can go straight to the right one.
 
-The layout came out of a mechanical file-splitting pass: every line was moved verbatim into new
-files of the *same* class, with no logic changed. The groupings below are the result and are
-worth preserving — put new code in the file whose responsibility it matches rather than at the
+Put new code in the file whose responsibility it matches rather than at the
 end of whichever file you happened to open.
 
 ---
 
 ## `ShadeInventoryPane` — the Shade's charm pane
-
-Originally one 8,407-line file, which turned out to contain **three** top-level types, not one.
 
 | File | Holds |
 | --- | --- |
