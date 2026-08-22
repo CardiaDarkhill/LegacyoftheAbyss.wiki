@@ -1,6 +1,6 @@
 # Controls and bindings
 
-Everything here is rebindable from **Pause menu → Shade settings → Controls**. Each Shade action
+Everything here is rebindable from **Pause menu → Legacy of the Abyss → Controls**. Each Shade action
 has a **primary** and a **secondary** binding, and either can be a keyboard key or a controller
 control.
 
