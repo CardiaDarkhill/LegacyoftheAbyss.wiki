@@ -5,7 +5,7 @@ separate from Hornet's tools and crests. Open it from the inventory (the Shade g
 alongside the game's) or from **Pause menu → Shade settings → Charms**.
 
 Charms are found in the world rather than granted. The Shade starts with **3 notches** and gains
-more by collecting notch pickups; capacity is capped at 20.
+more by collecting notch pickups; capacity is capped at 11 (The UI can support up to 20, however).
 
 ## The roster
 
