@@ -1,0 +1,107 @@
+# Building and testing
+
+Read [[Developer Setup]] first — the build-output redirection it describes is the reason several
+of these flags exist.
+
+## The short version
+
+```bash
+# Compile only. Deploys nothing, anywhere.
+dotnet build -c Release
+
+# Compile AND make the change actually show up in-game.
+dotnet build -c Release -p:DeployLocalDevBuild=true
+
+# Run the tests.
+dotnet test -c Release
+```
+
+The main artefact lands at:
+
+```
+<game root>/LegacyoftheAbyss-DevBuild/bin/LegacyoftheAbyss/Release/netstandard2.1/LegacyoftheAbyss.dll
+```
+
+— **not** under the project's own `bin/`.
+
+## Deploy targets
+
+Every deploy-adjacent target is **opt-in via an explicit property**. A plain `dotnet build` never
+touches anything outside `LegacyoftheAbyss-DevBuild/`.
+
+| Target | Enabled by | What it does |
+| --- | --- | --- |
+| `DeployLocalDevBuild` | `-p:DeployLocalDevBuild=true` | Copies the built DLL & PDB flat into `BepInEx/plugins/`, one level above this project — what a direct/Steam launch loads. **Also implies `DeployDevProfile`** whenever `DevProfile.props` supplies a profile path, so one command covers both launch paths. |
+| `DeployDevProfile` | `-p:DeployDevProfile=true` (needs `DevProfile.props`) | Copies the same DLL & PDB into `<profile>/BepInEx/plugins/LegacyoftheAbyss-Dev/` — what a mod-manager launch loads. Pass `false` to opt out when `DeployLocalDevBuild` is on. |
+| `CopyMod` | needs `SilksongPath.props` | Deploys into a self-contained `BepInEx/plugins/LegacyoftheAbyss/` subfolder — the portable layout a real end user gets — and exports a zip. |
+| `PrepareReleasePackages` | `-p:CreateDistributionPackages=true`, Release only | Stages the Nexus and Thunderstore packages under `LegacyoftheAbyss-DevBuild/obj/Release/`. |
+
+> `PrepareReleasePackages` previously had no gate beyond `Configuration == Release`, and silently
+> created loadable duplicate copies of the plugin on every Release build. If stray plugin DLLs
+> ever reappear under `BepInEx/plugins`, check that this target hasn't regressed back to firing
+> unconditionally.
+
+## Versioned builds
+
+`Version` is passed in rather than committed:
+
+```bash
+dotnet build LegacyoftheAbyss.csproj -c Release -p:Version=1.2.0
+```
+
+Naming the project explicitly (rather than letting `dotnet build` pick up the `.sln`) skips the
+xUnit test project, which needs a real game install to be useful. This is what CI does — see
+[[Publishing a Release]].
+
+## Staging distribution packages locally
+
+```bash
+dotnet build LegacyoftheAbyss.csproj -c Release -p:Version=x.y.z -p:CreateDistributionPackages=true
+```
+
+Produces:
+
+- `obj/Release/Nexus/LegacyoftheAbyss-x.y.z/` — a complete package; zip it and upload.
+- `obj/Release/Thunderstore/LegacyoftheAbyss/` — the **payload only** (DLL, deps,
+  `plugins/Assets/`). Deliberately not a standalone package: `manifest.json`, `README.md` and
+  `icon.png` come from `tcli`.
+
+Details, including why the Thunderstore folder is not version-stamped, are on
+[[Publishing a Release]].
+
+## Tests
+
+```bash
+dotnet test -c Release
+# or, directly:
+dotnet test Tests/LegacyoftheAbyss.Tests.csproj
+```
+
+The xUnit suite in `Tests/` runs entirely in managed code — no Unity runtime required. It covers
+`ModConfig` serialisation, `ShadeRuntime` notification queues, charm stat calculations and
+loadouts, charm placement data, persistence, region exclusion, sprite smoothing, visual tuning,
+input-device blocking, Hornet control locks, enemy-AI action selection, and the bug-report
+system.
+
+Where a Silksong installation is available, the test project copies real game assemblies beside
+the test binaries for richer coverage — `EnemyAiActionSelectionTests` in particular reflects over
+the real game assembly, so a game update that renames the PlayMaker action category or changes a
+field type fails loudly instead of silently patching nothing.
+
+Test output (and any `Assets/config.json` the tests write) lands under
+`LegacyoftheAbyss-DevBuild/bin/LegacyoftheAbyss.Tests/...`, not in the repository's own `Assets/`
+folder — so there is nothing to restore with `git checkout` afterwards.
+
+## Before submitting
+
+Always run both:
+
+```bash
+dotnet build -c Release
+```
+
+```bash
+dotnet test -c Release
+```
+
+See [[Contributing]] for the rest of the checklist.

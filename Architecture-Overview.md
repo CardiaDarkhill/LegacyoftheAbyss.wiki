@@ -1,0 +1,105 @@
+# Architecture overview
+
+Legacy of the Abyss is a BepInEx plugin built almost entirely out of Harmony patches over
+Silksong's own code. There is no FSM authoring here — where the base game drives enemies and
+scenes with PlayMaker, the mod hooks the C# those FSMs ultimately call.
+
+For which specific file holds which method, see [[Code Map]].
+
+## Entry point
+
+`LegacyHelper` is the `BaseUnityPlugin`. Its entry point lives in **`LegacyHelper.Core.cs`**,
+which wires up:
+
+- Harmony patches (`LegacyHelper.Patches.cs` — by far the largest file in the project)
+- HUD injection
+- Shade spawning
+
+Nearly all runtime behaviour hangs off the `LegacyHelper` partial class, spread across the
+`LegacyHelper.*.cs` files.
+
+## The Shade
+
+The Shade itself is `LegacyHelper.ShadeController`, a nested partial class split across
+`LegacyHelper.ShadeController.*.cs`:
+
+| Slice | Responsibility |
+| --- | --- |
+| `Core` | Start/OnDestroy, charm loadout application, sprite loading, spawn entrance |
+| `Fields` | State fields and animation data |
+| `Movement` | Update/FixedUpdate loop, leash maths, facing, sprint, fury toggle |
+| `Combat` | Physics setup, damage intake, Sharp Shadow hitbox, knockback, death |
+| `Slash` | Nail attacks and projectiles |
+| `Spells` | Fury aura, spell casts, unlock/upgrade gating, VFX |
+| `FocusAndAudio` | Focus heal, Baldur Shell, SFX, point light, teleport channel |
+| `Charms` | Charm-driven stat mutation |
+| `Persistence` | Save/load hooks |
+| `ShadowParticles` | The black-wisp emitter |
+| `Diagnostics` | Shade-side logging helpers |
+
+Rendering lives one level up, in `LegacyHelper.ShadeRendering.cs` — sorting layer, draw order and
+the Hornet-material clone. See the rendering section of [[Configuration Reference]] for why the
+Shade has to sit on a character sorting layer.
+
+## Enemy attention
+
+Two deliberately separate concerns, split because they answer different kinds of question:
+
+- **Alerting** answers *facts* — is the Shade inside this range, what is the nearest object —
+  with no preference applied. Implemented as three patches on the range base class scoped to
+  `AlertRange`: `InsideCount`, `GetClosestInside` and the three-argument
+  `GetClosestInsideLineOfSight`.
+- **Targeting** answers *policy* — who should this enemy chase. `LegacyHelper.EnemyAiRetargeting`
+  temporarily substitutes the Shade for Hornet in the target field of the 36 "Enemy AI" PlayMaker
+  actions that name one, when `ShadeAggroTargeting` says the Shade is the better target
+  (per-enemy latched decisions, re-examined every 0.75s, 20% hysteresis, 30-unit cap).
+
+Redirecting an enemy's target is meaningless while the enemy never leaves idle, which is why
+alerting turned out to matter more than targeting. `ModConfig.shadeEnemyTargetingEnabled` turns
+both off. Supporting state lives in `LegacyHelper.ShadeAggroTargeting.cs` and
+`LegacyHelper.ShadeAggroTracker.cs`; see [[Roadmap]] for the known gaps.
+
+## The data layer
+
+Everything persistent lives under `Shade/`:
+
+| Type | Role |
+| --- | --- |
+| `ShadeRuntime` | Mediates cross-scene state, notifications, and charm loadouts |
+| `ShadePersistentState` | Health, soul, charm unlocks, notches, notch capacity |
+| `ShadeSaveSlotRepository` | Save-slot separation and on-disk storage |
+| `ShadeCharmInventory` + `ShadeCharmDefinition` | Charm effects and derived stats |
+| `ShadeCharmPlacementDatabase` / `…Service` / `…Placer` + `Placements/` | Where charms appear in the world |
+| `ShadeSkinManager` / `ShadeSkinDefinition` | Skin discovery and sheet resolution |
+| `ShadeSpriteSmoothing`, `ShadeVisualTuning` | Resampling and particle/curve constants |
+
+> **Single-Shade assumption.** `ShadeRuntime`, `ShadePersistentState`, `ShadeCharmInventory` and
+> the `LegacyHelper.helper` field are all static/singleton — the whole process assumes exactly one
+> Shade exists. This is the blocker for multi-Shade support; see [[Roadmap]].
+
+## UI
+
+- `HUD.*.cs` — the Shade's HUD, split into `Core`, `UI`, `Assets`, `Audio`, `Data`.
+- `ShadeSettingsMenu.*.cs` — the custom pause-menu screens (main, charms, difficulty, controls,
+  logging), built from cloned game templates.
+- `ShadeInventoryPane.*.cs` + `ShadeInventoryPaneIntegration.cs` — the Shade's charm pane and the
+  reflection-based hook that registers it into the game's own `InventoryPaneList`.
+- `ShadeUnlockPopup.cs` / `ShadeUnlockPickup.cs` — new-ability notifications.
+- `MenuStateUtility.cs` — shared menu-state helpers.
+
+## Input
+
+- `HornetInput.cs` — Hornet's input mode, keyboard/controller presets, and the inventory-pane
+  key bindings the game's own layout restore fails to reapply.
+- `ShadeInputConfig.cs` — the Shade's bindings, presets, controller device index and deadzone.
+
+## Diagnostics
+
+`Diagnostics/` is the in-game bug capture system, and `LoggingManager.cs` is the category-gated
+logger. Both are covered on [[Bug Report System]].
+
+## Configuration
+
+`ModConfig.cs` holds both the config model and `ModPaths`, which resolves every path the mod
+touches relative to the *loaded* DLL. That resolution is subtle enough to have its own page:
+[[Asset and Data Paths]].

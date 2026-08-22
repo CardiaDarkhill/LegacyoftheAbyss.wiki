@@ -1,0 +1,92 @@
+# Shade charms
+
+The Shade has its own charm inventory, its own notches, and its own overcharm rules — entirely
+separate from Hornet's tools and crests. Open it from the inventory (the Shade gets its own pane
+alongside the game's) or from **Pause menu → Shade settings → Charms**.
+
+Charms are found in the world rather than granted. The Shade starts with **3 notches** and gains
+more by collecting notch pickups; capacity is capped at 20.
+
+## The roster
+
+Thirty-two charms, all drawn from the first game.
+
+| Charm | Notches |
+| --- | --- |
+| Wayward Compass | 1 |
+| Sprintmaster | 1 |
+| Grubsong | 1 |
+| Steady Body | 1 |
+| Dashmaster | 2 |
+| Spell Twister | 2 |
+| Longnail | 2 |
+| Soul Catcher | 2 |
+| Shape of Unn | 2 |
+| Stalwart Shell | 2 |
+| Fury of the Fallen | 2 |
+| Fragile Heart | 2 |
+| Fragile Greed | 2 |
+| Sharp Shadow | 2 |
+| Heavy Blow | 2 |
+| Baldur Shell | 2 |
+| Lifeblood Heart | 2 |
+| Shaman Stone | 3 |
+| Quick Slash | 3 |
+| Mark of Pride | 3 |
+| Quick Focus | 3 |
+| Nailmaster's Glory | 3 |
+| Carefree Melody | 3 |
+| Fragile Strength | 3 |
+| Grubberfly's Elegy | 3 |
+| Soul Eater | 4 |
+| Deep Focus | 4 |
+| Lifeblood Core | 4 |
+| Joni's Blessing | 4 |
+| Hiveblood | 4 |
+| Kingsoul | 5 |
+| Void Heart | 0 |
+
+## Overcharming
+
+Equipping past your notch capacity works the same way it does in the first game — the attempt
+plays out with the familiar shake, and an overcharmed Shade takes more damage. The inventory pane
+draws the overcharm backdrop and the notch meter accordingly.
+
+## Where charms are found
+
+Placements are data, not code: `Assets/charm_placements.json` lists every charm's scene, world
+position and placement kind. Four kinds are supported, each with its own handler under
+`Shade/Placements/`:
+
+| Kind | How it appears |
+| --- | --- |
+| `Ground` | A pickup resting at a world position in a scene |
+| `GroundAnchor` | A pickup positioned relative to an existing object in the scene |
+| `Container` | Inside a breakable or openable container |
+| `BossDrop` | Dropped on a boss's defeat |
+| `ShopListing` | Purchasable from a vendor |
+
+Because it is a JSON file next to the sprites, moving a charm somewhere else is an edit rather
+than a rebuild — see [[Asset and Data Paths]] for which copy of `Assets/` the game actually
+reads.
+
+## Saved data
+
+Charm unlocks, the equipped loadout, collected notches and notch capacity are stored per save
+slot under `BepInEx/config/LegacyoftheAbyss/`, separately from Hornet's save file, by
+`ShadePersistentState` and `ShadeSaveSlotRepository`.
+
+## For contributors
+
+Charm effects are declared once, in `Shade/ShadeCharmInventory.Definitions.cs`, as a
+`ShadeCharmDefinition` carrying:
+
+- **stat modifiers** — folded into the derived-stat calculation against `ShadeCharmStatBaseline`;
+- **ability toggles** — flags such as Sharp Shadow's dash hitbox or Baldur Shell;
+- **hooks** — callbacks for charms whose behaviour is conditional (Fury of the Fallen sets a
+  conditional nail-damage multiplier as health changes, for instance).
+
+Adding a modifier means extending these classes rather than special-casing it at the point of
+use, so stat calculations stay consistent. `Tests/ShadeCharmInventoryTests.cs`,
+`ShadeCharmLoadoutTests.cs` and `ShadeCharmPlacementDatabaseTests.cs` cover the maths, the
+loadout and the placement data.
