@@ -6,7 +6,7 @@ keyboard by default) — a second playable character with its own flight-based m
 charms, HUD and save data.
 
 - **Thunderstore:** <https://thunderstore.io/c/hollow-knight-silksong/p/CardiaDarkhill/LegacyoftheAbyss/>
-- **Nexus Mods:** linked from the Thunderstore listing
+- **Nexus Mods:** https://www.nexusmods.com/hollowknightsilksong/mods/166?tab=description
 - **Source:** <https://github.com/CardiaDarkhill/LegacyoftheAbyss>
 
 Requires [BepInExPack for Silksong](https://thunderstore.io/c/hollow-knight-silksong/p/silksong_modding/BepInExPack_Silksong/).
