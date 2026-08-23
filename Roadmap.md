@@ -194,7 +194,7 @@ Stage 1 alone is a real win for solo testing.
   until Stages 1–2 have shipped and there is a feel for how much AI infrastructure is worth
   building.
 
-### Radiance boss fight — *Very hard; correctly flagged as a stretch*
+### Radiance boss fight — *Very hard*
 
 Confirmed via search of the decompiled Silksong reference assemblies: **zero** Radiance-related
 classes, FSMs or assets exist in this game. This is a from-scratch boss build, not a port:
