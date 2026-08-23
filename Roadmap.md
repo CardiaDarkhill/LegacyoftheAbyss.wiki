@@ -103,6 +103,14 @@ Stage 1 alone is a real win for solo testing.
   until Stages 1–2 have shipped and there is a feel for how much AI infrastructure is worth
   building.
 
+### Enemy revamp - *Very Hard*
+
+The current implementation of difficulty settings for the mod is very basic, just modifying healing
+and damage dealt, a much better solution would be to modify each boss in the game to give them attacks
+that can meaningfully threaten 2 characters at once. For some enemies this wouldn't require changing much,
+as their attacks are already mostly targeting areas of the screen rather than your character themselves.
+However, other bosses, such as Lace, feel much less equipped to deal with the shade.
+
 ### Radiance boss fight — *Very hard*
 
 Confirmed via search of the decompiled Silksong reference assemblies: **zero** Radiance-related
