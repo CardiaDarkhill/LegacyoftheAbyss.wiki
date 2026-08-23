@@ -105,3 +105,35 @@ dotnet test -c Release
 ```
 
 See [[Contributing]] for the rest of the checklist.
+
+## The game API contract
+
+`Tests/GameApiContract.cs` asserts every reflective lookup the mod makes against the game and
+PlayMaker assemblies: types resolved by name, members read or written through reflection, and
+methods patched by Harmony.
+
+**Adding a reflective lookup to shipped code means adding a case here.** This is not a style
+preference. Reflection that comes back empty does not throw and does not log — the feature built on
+it returns early forever, and in a bug report that is indistinguishable from "the situation never
+arose". Two subsystems on this project were dead through multiple rounds of play testing that way:
+one looked for public *fields* on `FsmOwnerDefault`, whose members are properties over non-public
+fields, and one named an overloaded `HeroController` method in a `[HarmonyPatch]` attribute, which
+threw `AmbiguousMatchException` out of `PatchAll` and took the entire mod down with it.
+
+Two things make these tests worth writing rather than merely present:
+
+- **They run against the real assemblies.** The test project copies the game's DLLs beside its own
+  binaries when a Silksong install is available, so a mismatch fails at `dotnet test` rather than on
+  the next launch. The decompiled sources under `Decompiles/` are a reading aid and are *not*
+  authoritative — the shipped assembly carries overloads they do not show.
+- **They fail with what was actually found.** `GameApiContract.DescribeMembers` lists a type's real
+  fields and properties in the failure message, which is the difference between a two-minute fix and
+  another play session.
+
+Use the helpers rather than hand-rolling assertions: `RequireType`, `RequireReadableMember`,
+`RequireWritableMember` and `RequireMethod`. `RequireMethod` checks parameter *names* as well as
+types, because Harmony binds prefix parameters by name and a rename turns a patch into a load error.
+
+Note the limit: these assert that an API exists and has the shape the mod expects. They cannot check
+that it behaves as expected — anything involving live physics, FSM execution or scene state has to be
+verified in game, through a bug report. See [[Bug Report System]].

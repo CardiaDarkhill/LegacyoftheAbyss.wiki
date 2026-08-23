@@ -22,6 +22,7 @@ read **once at startup** and applied as the Shade spawns, so edit the file with 
 | --- | --- | --- |
 | `shadeEnabled` | `true` | Master switch for the Shade. |
 | `shadeEnemyTargetingEnabled` | `true` | Lets alerted enemies chase, face and shoot the Shade instead of Hornet when it is the nearer target. Turns off both alerting and targeting. |
+| `shadeBossAttackSharingEnabled` | `true` | Makes a boss attack land on whoever is standing in it rather than always on Hornet — the Shade alone in a grab is grabbed by it, Hornet alone is unaffected, both in it means both take it. Separate from the setting above because it reaches into hero damage and hero repositioning, so it is the first thing to switch off if a boss starts behaving oddly; the Shade is still chased either way. |
 | `hornetControllerEnabled` | `true` | Hornet reads controller input. |
 | `hornetKeyboardEnabled` | `false` | Hornet reads keyboard input. |
 | `hornetDamageMultiplier` | `1.0` | Scales Hornet's damage. The menu exposes 0.2–2.0. |
@@ -104,6 +105,8 @@ All of these are read once when the reporter installs, so a change needs a resta
 | `bugReportFlightRecorderEnabled` | `true` | Roll Hornet/Shade state samples so a report covers the seconds *before* you reacted. |
 | `bugReportFlightRecorderSeconds` | `30` | Length of that rolling window. |
 | `bugReportFlightRecorderIntervalSeconds` | `0.1` | Sampling interval. |
+| `bugReportEventRecorderEnabled` | `true` | Record discrete events — hero repositions, what the Shade's aggro proxy entered, damage decisions — into `events.csv`. See [[Bug Report System]] for why this is separate from the flight recorder. |
+| `bugReportEventRecorderCapacity` | `512` | How many events the rolling window holds. Identical consecutive events are collapsed into one entry, so this goes further than it looks. |
 | `bugReportAutoCaptureExceptions` | `true` | File a report automatically when mod code throws. |
 | `bugReportAutoCaptureLimit` | `5` | Cap per session. Combined with dedup on exception + first stack frame, this stops a throw inside `Update` writing one report per frame. |
 

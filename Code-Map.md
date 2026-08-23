@@ -58,6 +58,7 @@ end of whichever file you happened to open.
 | `LegacyHelper.ShadeRendering.cs` | Sorting layer, draw order, Hornet material clone, `ResolveHornetBodyRenderer` |
 | `LegacyHelper.EnemyTargeting.cs` | `EnemyAiRetargeting` — borrowing PlayMaker target fields |
 | `LegacyHelper.ShadeAggroTargeting.cs` | The should-this-enemy-prefer-the-Shade decision |
+| `LegacyHelper.ShadeGrabRetargeting.cs` | Boss attacks landing on whoever is standing in them — occupancy testing, grab and damage gate refusal, reposition redirecting |
 | `LegacyHelper.ShadeAggroTracker.cs` | Per-enemy latched decisions and re-examination |
 | `LegacyHelper.Projectile.cs` | Projectile behaviour |
 | `LegacyHelper.ShadePogoPuff.cs`, `…ShadePogoResponder.cs` | Hornet pogoing off the Shade |
@@ -72,6 +73,12 @@ end of whichever file you happened to open.
 `ModConfig.cs` (config model + `ModPaths`), `LoggingManager.cs`, `HornetInput.cs`,
 `ShadeInputConfig.cs`, `MenuStateUtility.cs`, `ShadeUnlockPopup.cs`, `ShadeUnlockPickup.cs`,
 `SystemRuntimeIsExternalInit.cs`.
+
+`Diagnostics/BugReportEventRing.cs` holds the discrete-event window that backs `events.csv`;
+see [[Bug Report System]] for what it records and why it is separate from the flight recorder.
+
+`Tests/GameApiContract.cs` is the assertion set for every reflective lookup the mod makes
+against the game's assemblies — see [[Building and Testing]].
 
 `Shade/` and `Diagnostics/` are covered on [[Architecture Overview]] and
 [[Bug Report System]] respectively.
