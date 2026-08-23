@@ -53,11 +53,29 @@ Both must pass. Then:
 
 - If you ran the mod locally against a source checkout, clear out `Assets/logs/` — it is not
   meant to be committed. (Bug reports live outside the repository and need no cleanup.)
-- Add a `CHANGELOG.md` entry if the change is player-visible.
+- Add a `CHANGELOG.md` entry if the change is player-visible — **one line, two at most**. See
+  "Writing the changelog" below.
 - Update the relevant wiki page if you changed behaviour it documents — especially
   [[Configuration Reference]] for any new config field.
 - Update [[Roadmap]] if you finished something on it. The roadmap is a to-do list, so completed
   work is **removed**, not checked off; the git log and changelog are the record.
+
+## Writing the changelog
+
+`CHANGELOG.md` is for players, and it is short. One line per change, two at most, as grouped bullets
+under `### Fixed` / `### Added` rather than a heading each.
+
+- Say what changed for the player and name the setting that controls it. Not the cause, not the
+  mechanism, not what it used to do internally.
+- The reasoning goes in the commit message and in a comment beside the fix, where the next person to
+  touch that code will find it. It has never once been needed in the changelog.
+- **Only net changes reach it.** A bug introduced and fixed before release never happened as far as
+  the changelog is concerned — delete both entries rather than narrating the round trip.
+- Write the entry when the change is finished, not per attempt. A day of bug hunting that fixes four
+  things is four lines.
+
+The file was once 167 lines and lost no distinct fact going down to 52; nearly all of it was
+explanation nobody had asked for.
 
 ## Testing in-game
 
