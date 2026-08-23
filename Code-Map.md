@@ -58,7 +58,7 @@ end of whichever file you happened to open.
 | `LegacyHelper.ShadeRendering.cs` | Sorting layer, draw order, Hornet material clone, `ResolveHornetBodyRenderer` |
 | `LegacyHelper.EnemyTargeting.cs` | `EnemyAiRetargeting` — borrowing PlayMaker target fields |
 | `LegacyHelper.ShadeAggroTargeting.cs` | The should-this-enemy-prefer-the-Shade decision |
-| `LegacyHelper.ShadeGrabRetargeting.cs` | Boss attacks landing on whoever is standing in them — occupancy testing, grab and damage gate refusal, reposition redirecting |
+| `LegacyHelper.ShadeGrabRetargeting.cs` | Boss attacks landing on whoever is standing in them — attack occupancy, and refusing the game's hero-damage and grab gates |
 | `LegacyHelper.ShadeAggroTracker.cs` | Per-enemy latched decisions and re-examination |
 | `LegacyHelper.Projectile.cs` | Projectile behaviour |
 | `LegacyHelper.ShadePogoPuff.cs`, `…ShadePogoResponder.cs` | Hornet pogoing off the Shade |

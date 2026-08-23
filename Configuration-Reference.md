@@ -22,7 +22,7 @@ read **once at startup** and applied as the Shade spawns, so edit the file with 
 | --- | --- | --- |
 | `shadeEnabled` | `true` | Master switch for the Shade. |
 | `shadeEnemyTargetingEnabled` | `true` | Lets alerted enemies chase, face and shoot the Shade instead of Hornet when it is the nearer target. Turns off both alerting and targeting. |
-| `shadeBossAttackSharingEnabled` | `true` | Makes a boss attack land on whoever is standing in it rather than always on Hornet — the Shade alone in a grab is grabbed by it, Hornet alone is unaffected, both in it means both take it. Separate from the setting above because it reaches into hero damage and hero repositioning, so it is the first thing to switch off if a boss starts behaving oddly; the Shade is still chased either way. |
+| `shadeBossAttackSharingEnabled` | `true` | Makes a boss attack land on whoever is standing in it rather than always on Hornet. The Shade alone in the attack takes it and Hornet takes nothing; Hornet alone is affected exactly as in vanilla; both in it means both take it. Separate from the setting above because it reaches into hero damage, so it is the first thing to switch off if a boss behaves oddly — the Shade is still chased either way. |
 | `hornetControllerEnabled` | `true` | Hornet reads controller input. |
 | `hornetKeyboardEnabled` | `false` | Hornet reads keyboard input. |
 | `hornetDamageMultiplier` | `1.0` | Scales Hornet's damage. The menu exposes 0.2–2.0. |

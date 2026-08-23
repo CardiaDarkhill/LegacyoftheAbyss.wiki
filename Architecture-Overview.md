@@ -103,3 +103,43 @@ logger. Both are covered on [[Bug Report System]].
 `ModConfig.cs` holds both the config model and `ModPaths`, which resolves every path the mod
 touches relative to the *loaded* DLL. That resolution is subtle enough to have its own page:
 [[Asset and Data Paths]].
+
+## How damage reaches the Shade
+
+Hornet and the Shade are hurt by completely different machinery, and nearly every damage bug in this
+mod has come from assuming otherwise.
+
+**Hornet** is damaged when something physically touches her `HeroBox`. The physics layer matrix has
+already decided what can touch her, and `HeroBox.CheckForDamage` reads the damage off the object it
+actually touched — `GetComponent`, never a walk up the hierarchy.
+
+**The Shade** has no hero box. It scans for colliders overlapping its own body every frame, with no
+layer mask, and works out what each one means. Two rules keep that honest, both in
+`LegacyHelper.ShadeController.Combat.cs`:
+
+- `ResolveDamager` reads the damage off the collider's own object, matching `HeroBox`. Walking up the
+  hierarchy instead charged the Shade a boss's body-contact damage for touching any of its child
+  triggers, so attack telegraphs and marker volumes were hurting it.
+- `CouldReachHornet` drops colliders on layers that cannot touch a hero box at all, which the
+  layer-blind scan would otherwise happily find.
+
+The consequence of matching `HeroBox` exactly is that a hitbox carrying no damage component deals the
+Shade nothing — which is correct, and is also a trap. Some attacks have no damage component at all:
+they damage the hero by having an FSM call `HeroController` directly, and their hitbox is a bare
+trigger. Lace's cross slash is one. Those are handed to the Shade explicitly by
+`LegacyHelper.ShadeGrabRetargeting.cs`, which is also what decides that Hornet should not be hit by
+an attack she is not standing in. See [[Configuration Reference]] for
+`shadeBossAttackSharingEnabled`.
+
+### Attack occupancy
+
+That file's whole job is one question, asked separately for each of them: **is this character
+standing in this attack?** It is measured geometrically — `Collider2D.Distance`, not `IsTouching`,
+because `IsTouching` consults the layer matrix and the Shade's body is on a layer boss hitboxes do not
+interact with — against the attack's own colliders, excluding anything carrying a
+`TrackTriggerObjects`, which is what marks a volume as a detection range rather than a hitbox.
+
+Answering it per character is the point. An earlier design asked which of the two the boss was
+*fighting* and swapped one for the other, which cannot express both of them standing in the same
+circle, and expressed "the Shade was hit" as a stretch of time during which Hornet could not be
+damaged. Occupancy has no such coupling: the Shade's share never changes what happens to Hornet.

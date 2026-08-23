@@ -69,8 +69,7 @@ practice it never is.
 | `hero-damage` | Something asked to damage Hornet, via `HeroBox.CheckForDamage`. Includes zero-damage probes. |
 | `shade-damage` | A damage decision about the Shade, with the source collider and its layer. |
 | `shade-proxy-entered` | A trigger the Shade's aggro proxy walked into, with layer, tag, and whether the collider *itself* carries an FSM or a `DamageHero`. |
-| `hero-repositioned-by` | A PlayMaker action aimed at repositioning Hornet, and what was decided about it. Written whether or not anything is redirected. |
-| `shade-grab-redirected` / `hornet-spared` | A boss attack applied to whoever was standing in it. |
+| `hornet-spared` | A boss attack refused on Hornet's behalf because she was not standing in it. Names the gate, the occupancy reading, the hitbox that produced it, and what the Shade was given. |
 
 Repeated identical events collapse into one row carrying a count and a duration, so a per-frame
 emitter costs one slot rather than several hundred. Before that, a single boss attack flushed
