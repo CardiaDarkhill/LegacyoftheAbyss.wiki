@@ -26,19 +26,22 @@ end of whichever file you happened to open.
 | --- | --- |
 | `ShadeSettingsMenu.cs` | Class declaration, fields/constants, logging helpers, `CancelTarget` enum |
 | `ShadeSettingsMenu.Drivers.cs` | Nested MonoBehaviour drivers — `CancelRouter`, slider/toggle/stepper/charm-button drivers, `CharmMenuController`, `DifficultyMenuController`, `PaneSwitchDriver`, `PanePromptGlyphDriver`, `PointerSelectDriver`, `BindingMenuDriver`, `ShadeToggleDriver`, `RowHighlightDriver`, `MenuFocusDriver` — and their notify/preset-apply helpers |
-| `ShadeSettingsMenu.Widgets.cs` | Reusable widget construction: fallback sprites, `CreateGameSliderTemplate` and the plain fallback, `SliderUnitScale`/`ScaleRectTree`, animator cloning, shadow/text style capture and apply, navigation wiring, `CreateSlider`/`CreateToggle` |
+| `ShadeSettingsMenu.Widgets.cs` | Reusable widget construction: fallback sprites, `CreateGameSliderTemplate`/`StripToSliderParts` and the plain fallback, `SliderUnitScale`/`ScaleRectTree`, animator cloning, shadow/text style capture and apply, navigation wiring, `CreateSlider`/`CreateToggle` |
 | `ShadeSettingsMenu.Screens.cs` | Screen construction: `DestroyScreens`/`StripTemplateComponents`/`InitializeScreen`, content root and back button, `CreateMenuButton`, `BuildMainMenu`/`BuildCharmsMenu`/`BuildDifficultyMenu`/`BuildControlsMenu`/`BuildLoggingMenu`/`BuildShadeAiMenu`/`BuildShadeAiAdvancedMenu`, the description footer, show/hide helpers, `HandlePauseToggle` |
 | `ShadeSettingsMenu.Lifecycle.cs` | Top-level entry points: `Build`, `Inject`, `Show`, `HideImmediate`, `Hide`, `Clear`; plus the game-asset lookups the screens are built from — `FindGameSliderTemplate` and `ResolvePaneButtonSkin` |
 
 ### Three rules this menu learned the hard way
 
-**Clone the control, not the row around it.** A game option row is a label, a value readout, a
-layout group and sometimes a toggle, all wrapped around the control you actually want, and three
-successive attempts to clone one and delete the rest afterwards each missed something different.
-Four further rounds then went on rebuilding the slider by hand from its sprites, each one a fresh
-guess about a rect that could simply have been copied. `CreateGameSliderTemplate` takes
-`Slider.gameObject` — whose children are only the track, the fill and the knob — and nothing above
-it. Sizes are read off the original, where its parent still exists, and reconciled through
+**Clone the control, then cut it down through its own references.** Rebuilding a borrowed widget by
+hand does not work — four rounds went on the slider that way, each a fresh guess about a rect that
+could simply have been copied. Nor does picking an object and trusting what is on it: the row above
+a slider holds the game's label, its value readout and sometimes a toggle, and `Slider`'s *own*
+object turned out to hold a label, a value readout, a full-row cursor hotspot and a pair of
+selection fleurs as well. Both produced the identical symptom — "Master Volume" and a stray "10"
+across every row — seven rounds apart. `CreateGameSliderTemplate` clones the Slider's object and
+`StripToSliderParts` then keeps only what the component itself points at: the chains up from
+`fillRect` and `handleRect`, plus whatever else is drawn the same size as the fill's container.
+Sizes are read off the original, where its parent still exists, and reconciled through
 `SliderUnitScale`: these screens are drawn at about two thirds of the canvas, so a rect copied from
 one that is not arrives two thirds of the size it is drawn at over there.
 
