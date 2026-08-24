@@ -25,23 +25,33 @@ end of whichever file you happened to open.
 | File | Holds |
 | --- | --- |
 | `ShadeSettingsMenu.cs` | Class declaration, fields/constants, logging helpers, `CancelTarget` enum |
-| `ShadeSettingsMenu.Drivers.cs` | Nested MonoBehaviour drivers — `CancelRouter`, slider/toggle/stepper/charm-button drivers, `CharmMenuController`, `DifficultyMenuController`, `PaneSwitchDriver`, `BindingMenuDriver`, `ShadeToggleDriver`, `RowHighlightDriver`, `MenuFocusDriver` — and their notify/preset-apply helpers |
-| `ShadeSettingsMenu.Widgets.cs` | Reusable widget construction: fallback sprites, `SliderSkin`/`CaptureSliderSkin`, slider/toggle templates, animator cloning, shadow/text style capture and apply, navigation wiring, `CreateSlider`/`CreateToggle` |
+| `ShadeSettingsMenu.Drivers.cs` | Nested MonoBehaviour drivers — `CancelRouter`, slider/toggle/stepper/charm-button drivers, `CharmMenuController`, `DifficultyMenuController`, `PaneSwitchDriver`, `PanePromptGlyphDriver`, `PointerSelectDriver`, `BindingMenuDriver`, `ShadeToggleDriver`, `RowHighlightDriver`, `MenuFocusDriver` — and their notify/preset-apply helpers |
+| `ShadeSettingsMenu.Widgets.cs` | Reusable widget construction: fallback sprites, `CreateGameSliderTemplate` and the plain fallback, `SliderUnitScale`/`ScaleRectTree`, animator cloning, shadow/text style capture and apply, navigation wiring, `CreateSlider`/`CreateToggle` |
 | `ShadeSettingsMenu.Screens.cs` | Screen construction: `DestroyScreens`/`StripTemplateComponents`/`InitializeScreen`, content root and back button, `CreateMenuButton`, `BuildMainMenu`/`BuildCharmsMenu`/`BuildDifficultyMenu`/`BuildControlsMenu`/`BuildLoggingMenu`/`BuildShadeAiMenu`/`BuildShadeAiAdvancedMenu`, the description footer, show/hide helpers, `HandlePauseToggle` |
 | `ShadeSettingsMenu.Lifecycle.cs` | Top-level entry points: `Build`, `Inject`, `Show`, `HideImmediate`, `Hide`, `Clear`; plus the game-asset lookups the screens are built from — `FindGameSliderTemplate` and `ResolvePaneButtonSkin` |
 
-### Two rules this menu learned the hard way
+### Three rules this menu learned the hard way
 
-**Read the game's look; do not clone its rows.** A game option row is a label, a value readout, a
-layout group and sometimes a toggle, all wrapped around the control you actually want. Three
-successive attempts to clone one and delete the rest afterwards each missed something different,
-because each rested on a guess about a hierarchy nobody had inspected. `CaptureSliderSkin` takes the
-four sprites off it instead and rebuilds the row here, where the structure is known.
+**Clone the control, not the row around it.** A game option row is a label, a value readout, a
+layout group and sometimes a toggle, all wrapped around the control you actually want, and three
+successive attempts to clone one and delete the rest afterwards each missed something different.
+Four further rounds then went on rebuilding the slider by hand from its sprites, each one a fresh
+guess about a rect that could simply have been copied. `CreateGameSliderTemplate` takes
+`Slider.gameObject` — whose children are only the track, the fill and the knob — and nothing above
+it. Sizes are read off the original, where its parent still exists, and reconciled through
+`SliderUnitScale`: these screens are drawn at about two thirds of the canvas, so a rect copied from
+one that is not arrives two thirds of the size it is drawn at over there.
 
 **Cloned `MenuButton`s must be `MenuButtonType.Activate`.** Every other type calls `ForceDeselect()`
 in `OnSubmit`, which clears the EventSystem's selection — so pressing any toggle threw the highlight
 back to the screen's default row, and `ShowScreen` had no selection left to remember when a row
 opened a sub-menu.
+
+**Anything that depends on the input device has to be re-asked.** These screens are built seconds
+after launch, before a pad has necessarily been seen, and then kept for the session, so a button
+glyph resolved at build time showed keyboard key caps to a controller player for the whole run.
+`PanePromptGlyphDriver` subscribes to `InputHandler.RefreshActiveControllerEvent` and redraws on
+`OnEnable` as well, for what changed while the screen was shut.
 
 > Adding a new settings screen follows `BuildLoggingMenu` in `Screens.cs`, and gets instantiated
 > and built from `Lifecycle.cs`.
