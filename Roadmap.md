@@ -33,6 +33,11 @@ When pressing a hotkey or controller button that navigates from one inventory sc
 the game plays a slide animation, moving the old menu out of focus and the new one in. Our charms
 menu just snaps into view instead, which looks janky.
 
+
+### The shade does not properly work as a light source
+
+The intent is that the shade functions as a light source in the same way that Hornet does, though to a much lesser extent.
+Currently, when the Shade is too far away from Hornet in most dark rooms, it's completely in the dark and unable to be seen.
 ---
 
 ## Planned features
