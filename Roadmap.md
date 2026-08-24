@@ -42,6 +42,26 @@ Currently, when the Shade is too far away from Hornet in most dark rooms, it's c
 
 ## Planned features
 
+### Wayward Compass rework — *Medium?*
+
+Currently Wayward compass is completely duplicative with Hornet's own compass tool. This makes
+sense due to that being has the charm worked in the first Hollow Knight game, but it's duplicative
+and wasteful. Instead I'd like to rework the compass to instead show the location of Legacy of the
+Abyss pickups on the quick map. This removes the functional duplication, whilst also resolving the
+complaint many users had of some of our pickups being too hard to find.
+
+### Charm menu visual improvements — *Easy*
+
+- "This charm has not been discovered" text currently clips out of the menu frame
+- Charms that you have not yet acquired currently still display their notch cost on the shades notches
+when hovered
+- The undiscovered charm icons are currently far too big, need to like halve their size
+- All the heading text in the charms menu is all-caps, which is not how it looked in the first game
+- Helper text for equipping a charm currently just says to use the "J" key, should dynamically detect 
+which input devices are connected to the game and provide all possible options (So J/(A) if both a Xbox controller
+and a keyboard are connected. We can't just detect the last used device like most games, as both players are able to
+manipulate the charms menu, so both options need to be visible.
+
 ### Optional gravity — *Easy–Medium*
 
 The Shade's `Rigidbody2D` already runs with `gravityScale = 0f` and fully custom float/knockback
