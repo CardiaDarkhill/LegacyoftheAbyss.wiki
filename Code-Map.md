@@ -27,7 +27,7 @@ end of whichever file you happened to open.
 | `ShadeSettingsMenu.cs` | Class declaration, fields/constants, logging helpers, `CancelTarget` enum |
 | `ShadeSettingsMenu.Drivers.cs` | Nested MonoBehaviour drivers — `CancelRouter`, slider/toggle/charm-button drivers, `CharmMenuController`, `BindingMenuDriver`, `ShadeToggleDriver`, `RowHighlightDriver`, `MenuFocusDriver` — and their notify/preset-apply helpers |
 | `ShadeSettingsMenu.Widgets.cs` | Reusable widget construction: fallback sprites, slider/toggle templates, animator cloning, shadow/text style capture and apply, navigation wiring, `CreateSlider`/`CreateToggle` |
-| `ShadeSettingsMenu.Screens.cs` | Screen construction: `DestroyScreens`/`StripTemplateComponents`/`InitializeScreen`, content root and back button, `CreateMenuButton`, `BuildMainMenu`/`BuildCharmsMenu`/`BuildDifficultyMenu`/`BuildControlsMenu`/`BuildLoggingMenu`, show/hide helpers, `HandlePauseToggle` |
+| `ShadeSettingsMenu.Screens.cs` | Screen construction: `DestroyScreens`/`StripTemplateComponents`/`InitializeScreen`, content root and back button, `CreateMenuButton`, `BuildMainMenu`/`BuildCharmsMenu`/`BuildDifficultyMenu`/`BuildControlsMenu`/`BuildLoggingMenu`/`BuildShadeAiMenu`/`BuildShadeAiAdvancedMenu`, the description footer, show/hide helpers, `HandlePauseToggle` |
 | `ShadeSettingsMenu.Lifecycle.cs` | Top-level entry points: `Build`, `Inject`, `Show`, `HideImmediate`, `Hide`, `Clear` |
 
 > Adding a new settings screen follows `BuildLoggingMenu` in `Screens.cs`, and gets instantiated
@@ -47,6 +47,8 @@ end of whichever file you happened to open.
 | `…ShadeController.Charms.cs` | Charm-driven stat mutation |
 | `…ShadeController.Persistence.cs` | Save/load hooks |
 | `…ShadeController.ShadowParticles.cs` | The black-wisp emitter and its spawn box |
+| `…ShadeController.Ai.cs` | The AI driver: builds the snapshot the brain reads, publishes its plan as synthesised input, threat scanning, attack-rate cap, SOUL reserve, and the `shade-ai` event lines |
+| `…ShadeController.AiCommand.cs` | The **Command Shade** reticle and the order behind it — state machine, mouse/stick aiming, the generated reticle sprite |
 | `…ShadeController.Diagnostics.cs` | Shade-side diagnostic helpers |
 
 ## `LegacyHelper` — plugin and glue
@@ -79,6 +81,25 @@ see [[Bug Report System]] for what it records and why it is separate from the fl
 
 `Tests/GameApiContract.cs` is the assertion set for every reflective lookup the mod makes
 against the game's assemblies — see [[Building and Testing]].
+
+## `Shade/Ai/` — the Shade AI
+
+Split so the decision itself holds no Unity references and can be exercised without an engine;
+everything that needs the scene lives on the driver side.
+
+| File | Holds |
+| --- | --- |
+| `ShadeAiBrain.cs` | The whole decision: target selection and commitment, strike points, slash choice, the spell rule, repositioning to cast, escorting, healing, and holding a commanded spot. **No Unity object access** — covered by `Tests/ShadeAiBrainTests.cs` |
+| `ShadeAiTypes.cs` | The data crossing that line: `ShadeAiSnapshot` in, `ShadeAiPlan` out, plus targets, threats, reasons and scan stats |
+| `ShadeAiTuning.cs` | Every distance and threshold the brain reasons with, and the config subset players can change |
+| `ShadeAiTargetScanner.cs` | Finding enemies: the periodic `HealthManager` sweep, per-frame placement, line of sight, and the "worth a spell on its own" test |
+| `ShadeAiNavigator.cs` | Local steering around terrain and enemy hitboxes — heading commitment, the obstacle fan, and stuck detection |
+| `ShadeAiTerrain.cs` | The single definition of "terrain" both line of sight and path sweeping use, so seeing and reaching cannot disagree |
+| `ShadeAiInput.cs` | The virtual controller: publishes the plan as one frame of the same inputs a second player would give, and locks the Shade's own bindings out while the AI drives |
+
+> The AI adds no new movement or combat code. It synthesises input, so every existing handler —
+> `CaptureMovementInput`, `HandleNailAttack`, `HandleFire`, `HandleShriek`, `HandleDescendingDark`,
+> `HandleFocus` — drives it without knowing.
 
 `Shade/` and `Diagnostics/` are covered on [[Architecture Overview]] and
 [[Bug Report System]] respectively.

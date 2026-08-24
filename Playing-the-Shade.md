@@ -23,6 +23,25 @@ is built around flight rather than platforming.
   Shade is pulled toward Hornet when it drifts too far from her (the "leash").
 - **Assist mode.** A toggleable Mario-style assist mode makes the Shade immune to damage.
 
+## Letting the Shade play itself
+
+Press **9** — or use the **Shade AI** pause-menu screen — and the Shade fights on its own. It picks
+targets, closes on them, attacks, casts only where a spell would hit a boss or several enemies at
+once, steps out of attacks and hazards, and stops to heal when it or Hornet is running low.
+
+It is **not** invincible while it does this. It fights on the same terms you do and can be killed,
+so you will need to revive it — turn assist mode on yourself if you would rather it could not die.
+
+With nothing to fight it keeps station just behind and above Hornet, and drops ahead of and below
+her the moment she leaves the ground, close enough to pogo off over a gap.
+
+You can tell it where to stand with **middle mouse** or **left stick click**. See
+[[Controls and Bindings]] for how the reticle works, and note that the Shade's own controls are
+locked out while the AI drives — Hornet gets both input devices back instead.
+
+Everything about how it behaves is on the **Shade AI** screen, with the finer settings on
+**Advanced AI Options** under it.
+
 ## Pogo and progression
 
 Hornet can pogo off the Shade. This makes a large number of sequence skips possible, and

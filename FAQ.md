@@ -57,4 +57,4 @@ Uninstallation:
 1. Delete the folder "Assets" and "LegacyoftheAbyss.dll" from \Hollow Knight Silksong\BepInEx\plugins
 2. Done. (Your Legacy of the Abyss save data will survive in the BepInEx config folder, so a reinstall of the mod will keep your save unless you delete that too.)
 
-If you want to just disable the mod without fully deleting it, just move the DLL to a different folder and move it back when you want it to work again. There's also a menu option to disable the Shade for when you're playing solo. 
+If you want to just disable the mod without fully deleting it, just move the DLL to a different folder and move it back when you want it to work again. There's also a menu option to disable the Shade for when you're playing solo — though if you'd rather keep it around, the Shade AI will play it for you instead. See [[Playing the Shade]]. 

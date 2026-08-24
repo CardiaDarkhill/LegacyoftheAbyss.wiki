@@ -22,6 +22,8 @@ The default assumes Hornet is on a controller and the Shade is on mouse and keyb
 | Focus (heal) | `H` | — |
 | Sprint | `Left Shift` | — |
 | Toggle assist mode | `0` | — |
+| Shade AI | `9` | — |
+| Command Shade | Middle mouse | Left stick click (first pad) |
 
 Up, down and side slashes each get their own key rather than being derived from a movement
 direction — a flying character cannot reliably express "slash downward" by holding down.
@@ -51,11 +53,49 @@ Hornet's input mode.
 | Focus | `Keypad Enter` | — |
 | Sprint | `Keypad 0` | — |
 | Assist mode | `Keypad 9` | — |
+| Shade AI | `Keypad 7` | — |
+| Command Shade | Middle mouse | — |
 
 ### Two Controllers — Shade layout
 
 Left stick to move, right bumper to cast, face buttons for the three nail directions and focus,
 left stick click to teleport, right trigger to sprint, right stick click for assist mode.
+
+## Commanding an AI Shade
+
+Two of the bindings above control the *AI* rather than the Shade, so they keep working when
+everything else is locked out.
+
+**Shade AI** toggles the driver on and off.
+
+**Command Shade** tells an AI-driven Shade where to stand. One button does all of it:
+
+| You do | The Shade does |
+| --- | --- |
+| Tap it twice | Holds the spot it is already standing on |
+| Tap, aim, tap | Goes to where you pointed and holds there |
+| Tap again while it holds | Drops the order and goes back to fighting |
+
+The reticle opens on the Shade itself, which is why confirming without aiming means "stay here".
+Aim it with the **mouse** or the **right stick** — right rather than left, because the left stick is
+Hornet's movement and aiming should not cost you the ability to walk. Left stick *click* opens it
+because right stick click is already Hornet's taunt.
+
+An order also ends on its own when the leash pulls the Shade off the spot. While Hornet is in the
+air the leash is widened and the order held, so a Shade moved out of the way for a jump is not
+recalled halfway across a platforming section.
+
+## When the AI is driving
+
+The Shade's own gameplay bindings — movement, nail, spells, focus, teleport, sprint and assist mode
+— **do nothing** while the AI drives it. There is no second player to take over from, and since
+`shadeAiVanillaControls` gives Hornet both devices back, those bindings would otherwise share a pad
+with hers and move them both at once.
+
+Still live: **Shade AI**, **Command Shade**, the debug bindings, and the Shade's charm-menu
+navigation (the lockout stands down whenever a Shade menu is open).
+
+To drive the Shade by hand again, switch the AI off.
 
 ## Controller device selection
 
@@ -76,6 +116,11 @@ Two config flags decide what Hornet responds to, and the presets set them for yo
 
 - `hornetControllerEnabled` (default `true`)
 - `hornetKeyboardEnabled` (default `false`)
+
+**While the Shade AI is driving, both are treated as on** (`shadeAiVanillaControls`, default
+`true`) and Hornet answers to keyboard and controller at once, as she does unmodded. The stored
+preference is never overwritten — the split comes back exactly as it was the moment the AI is
+switched off.
 
 When a keyboard preset moves Hornet onto the keyboard, keys `1`–`5` are bound to the five
 inventory panes (inventory, tools, quests, journal, map). The mod binds these itself rather than

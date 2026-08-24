@@ -33,6 +33,37 @@ read **once at startup** and applied as the Shade spawns, so edit the file with 
 | `focusShadeHeal` | `1` | Masks the Shade restores per Focus. |
 | `shadeSkin` | `"Default"` | Selected skin folder name. See [[Skins]]. |
 
+## Shade AI
+
+Hands the Shade to an AI driver instead of a second player. Everything here has a pause-menu
+equivalent — **Shade AI**, with the finer settings on **Advanced AI Options** under it — except the
+four marked *config-only*.
+
+The AI does **not** touch assist mode. It fights on the same terms a player does and can be killed;
+turn assist mode on yourself if you want an invincible Shade.
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| `shadeAiEnabled` | `false` | Master switch. Also toggled in-game by the **Shade AI** binding. |
+| `shadeAiAttackSpeedFraction` | `0.5` | Fraction of the Shade's theoretical maximum attack rate the AI may use. The nail cooldown is what the game permits, not what a person achieves while also dodging, and an AI swinging at the cap trivialises fights. Derived from the live cooldown, so Quick Slash still speeds it up. Clamped `0.05`–`1`. |
+| `shadeAiAvoidAttacks` | `true` | Steps out of enemy attacks and hazards. Off makes the Shade stand and trade, which is mostly interesting with assist mode on. |
+| `shadeAiHealWhenLow` | `true` | Holds SOUL back and channels Focus when the Shade or Hornet is low. |
+| `shadeAiSelfHealBelow` | `0.5` | Health fraction below which it breaks off to heal itself. |
+| `shadeAiHornetHealBelow` | `0.4` | Health fraction below which it comes to Hornet and heals. Focus refuses to channel at full Shade health, so healing Hornet is a side effect of the Shade healing itself near her, not something Focus can be aimed at her. |
+| `shadeAiEngageRadius` | `14.0` | How far the Shade will travel to reach an enemy. Never further than its leash allows. Clamped `2`–`40`. |
+| `shadeAiVanillaControls` | `true` | While the AI drives, ignores the two-player device split so Hornet answers to keyboard and controller at once, as she does unmodded. There is no second player to reserve a device for. |
+| `shadeAiPathAroundTerrain` | `true` | Steers around terrain and enemy hitboxes instead of pressing into them. Local steering only — corners and pillars, not a dead end it has to back out of. |
+| `shadeAiCommandEnabled` | `true` | Enables the **Command Shade** targeting reticle. See [[Controls and Bindings]]. |
+| `shadeAiSpellClusterSize` | `2` | *Config-only.* How many enemies one cast must land on before it is worth the SOUL. Clamped `1`–`8`. |
+| `shadeAiSpellWorthNailHits` | `20` | *Config-only.* How many of the Shade's own nail hits one enemy must survive before it is worth a spell by itself. Clamped `1`–`100`. |
+| `shadeAiScanIntervalSeconds` | `0.35` | *Config-only.* How often the AI rebuilds its list of enemies. Positions of everything already on the list are re-read every frame regardless. Clamped `0.05`–`2`. |
+
+`shadeAiSpellWorthNailHits` stands in for a boss flag, because the game does not expose one:
+`HealthManager`'s enemy types are Regular/Shade/Armoured, the journal knows only Enemy/Other, and
+`BossSceneController.bosses` is only filled in when a scene wants to end on those deaths. Counting
+in *hits* rather than hit points keeps it honest as the Shade's damage changes with charms — a flat
+HP threshold classified ordinary late-game enemies as bosses and emptied the meter on them.
+
 ## Shade rendering
 
 **No pause-menu screen.** Read once at startup, applied whenever the Shade next spawns.

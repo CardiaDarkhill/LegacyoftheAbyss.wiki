@@ -5,6 +5,9 @@ controls Hornet (controller by default) while the other controls **the Shade** (
 keyboard by default) — a second playable character with its own flight-based moveset, spells,
 charms, HUD and save data.
 
+Playing alone? The Shade can drive itself instead — it fights, dodges, heals and takes orders on
+where to stand. See [[Playing the Shade]].
+
 - **Thunderstore:** <https://thunderstore.io/c/hollow-knight-silksong/p/CardiaDarkhill/LegacyoftheAbyss/>
 - **Nexus Mods:** https://www.nexusmods.com/hollowknightsilksong/mods/166?tab=description
 - **Source:** <https://github.com/CardiaDarkhill/LegacyoftheAbyss>
@@ -18,7 +21,7 @@ Requires [BepInExPack for Silksong](https://thunderstore.io/c/hollow-knight-silk
 | Page | What's on it |
 | --- | --- |
 | [[Installation]] | Mod manager and manual installs, requirements, and why the two packages differ |
-| [[Playing the Shade]] | The full moveset — flight, nail, spells, healing, revives, pogo, assist mode |
+| [[Playing the Shade]] | The full moveset — flight, nail, spells, healing, revives, pogo, assist mode, and letting it play itself |
 | [[Controls and Bindings]] | Default bindings, the four control presets, controller device selection |
 | [[Shade Charms]] | The charm roster, notches, and how charms are found in the world |
 | [[Skins]] | Switching skins, and adding your own |

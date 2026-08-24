@@ -59,6 +59,17 @@ alerting turned out to matter more than targeting. `ModConfig.shadeEnemyTargetin
 both off. Supporting state lives in `LegacyHelper.ShadeAggroTargeting.cs` and
 `LegacyHelper.ShadeAggroTracker.cs`; see [[Roadmap]] for the known gaps.
 
+## The Shade AI
+
+`Shade/Ai/` holds an optional driver that plays the Shade when no second player is doing it. It is
+deliberately split down one line: `ShadeAiBrain` decides *what to do* and touches no Unity object,
+while `LegacyHelper.ShadeController.Ai.cs` gathers what it sees and applies what it decides. That
+split is why the interesting half is unit-tested rather than only play-tested.
+
+It also adds no movement or combat code of its own. `ShadeAiInput` publishes each decision as one
+frame of the same inputs a second player would give, so every existing handler drives it unchanged.
+See [[Code Map]] for the per-file breakdown.
+
 ## The data layer
 
 Everything persistent lives under `Shade/`:

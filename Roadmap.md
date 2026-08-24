@@ -88,25 +88,23 @@ that currently assume "the" Shade will need to iterate a collection instead.
 
 > **Do not attempt the three-Shade case directly.** Get one-in-a-list solid first.
 
-### Shade AI — *Hard and large, but stageable*
+### Shade AI — *what is left is reading the level*
 
-Stage 1 alone is a real win for solo testing.
+Stages 1 and 2 have shipped: the Shade picks targets, closes, attacks, spends SOUL only where a
+spell earns it, steps out of what would hurt it, heals both of you, and takes position orders. See
+[[Playing the Shade]] for what it does and [[Configuration Reference]] for the `shadeAi*` settings.
 
-- **Stage 1** *(Moderate)* — the Shade stays in its existing invincible assist mode, floats toward
-  the nearest enemy and attacks; when a spell would hit a boss or multiple basic enemies, it casts.
-  This is state-machine work layered on top of the existing movement/combat/spell code — no new
-  physics or targeting infrastructure, just an AI driver reading the same state player input
-  currently drives.
-- **Stage 2** *(Hard)* — the Shade operates without assist mode, so it needs hit-avoidance based on
-  live enemy hitbox data, plus a SOUL-conservation policy that holds spells back when either Hornet
-  or the Shade is low on health and prioritises healing. This is the substantial jump — real combat
-  AI, not just movement-toward-target — and should be scoped and tested as its own milestone rather
-  than bundled with Stage 1.
-- **Stage 3** *(Hard, exploratory)* — the Shade identifies large platform gaps and parkour hazards
-  and positions itself to be pogo'd by Hornet for a safer crossing. The least-scoped of the three:
-  it needs a way to read level geometry and gap data that does not exist in the mod today. Defer
-  until Stages 1–2 have shipped and there is a feel for how much AI infrastructure is worth
-  building.
+What remains is the part that needs level data the mod does not have:
+
+- **Gap and hazard detection** *(Hard, exploratory)* — the Shade already drops into a pogo-friendly
+  position ahead of and below Hornet whenever she leaves the ground, which covers the useful half of
+  the original Stage 3 by geometry alone. The unbuilt half is *recognising* a gap: knowing that a
+  particular jump needs help rather than offering a platform on every jump. That needs a way to read
+  level geometry and gap data that does not exist in the mod today.
+- **Routing past what it cannot see** — `ShadeAiNavigator` is local steering. It sweeps ahead and
+  fans around what it hits, which handles corners, pillars and enemy hitboxes, but a concave dead
+  end still holds it until the stuck detector turns it round. A real path search needs the same
+  level data as the point above, which is why the two are one item rather than two.
 
 ### Enemy revamp - *Very Hard*
 
