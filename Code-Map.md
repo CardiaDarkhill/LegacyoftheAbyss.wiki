@@ -25,10 +25,23 @@ end of whichever file you happened to open.
 | File | Holds |
 | --- | --- |
 | `ShadeSettingsMenu.cs` | Class declaration, fields/constants, logging helpers, `CancelTarget` enum |
-| `ShadeSettingsMenu.Drivers.cs` | Nested MonoBehaviour drivers — `CancelRouter`, slider/toggle/charm-button drivers, `CharmMenuController`, `BindingMenuDriver`, `ShadeToggleDriver`, `RowHighlightDriver`, `MenuFocusDriver` — and their notify/preset-apply helpers |
-| `ShadeSettingsMenu.Widgets.cs` | Reusable widget construction: fallback sprites, slider/toggle templates, animator cloning, shadow/text style capture and apply, navigation wiring, `CreateSlider`/`CreateToggle` |
+| `ShadeSettingsMenu.Drivers.cs` | Nested MonoBehaviour drivers — `CancelRouter`, slider/toggle/stepper/charm-button drivers, `CharmMenuController`, `DifficultyMenuController`, `PaneSwitchDriver`, `BindingMenuDriver`, `ShadeToggleDriver`, `RowHighlightDriver`, `MenuFocusDriver` — and their notify/preset-apply helpers |
+| `ShadeSettingsMenu.Widgets.cs` | Reusable widget construction: fallback sprites, `SliderSkin`/`CaptureSliderSkin`, slider/toggle templates, animator cloning, shadow/text style capture and apply, navigation wiring, `CreateSlider`/`CreateToggle` |
 | `ShadeSettingsMenu.Screens.cs` | Screen construction: `DestroyScreens`/`StripTemplateComponents`/`InitializeScreen`, content root and back button, `CreateMenuButton`, `BuildMainMenu`/`BuildCharmsMenu`/`BuildDifficultyMenu`/`BuildControlsMenu`/`BuildLoggingMenu`/`BuildShadeAiMenu`/`BuildShadeAiAdvancedMenu`, the description footer, show/hide helpers, `HandlePauseToggle` |
-| `ShadeSettingsMenu.Lifecycle.cs` | Top-level entry points: `Build`, `Inject`, `Show`, `HideImmediate`, `Hide`, `Clear` |
+| `ShadeSettingsMenu.Lifecycle.cs` | Top-level entry points: `Build`, `Inject`, `Show`, `HideImmediate`, `Hide`, `Clear`; plus the game-asset lookups the screens are built from — `FindGameSliderTemplate` and `ResolvePaneButtonSkin` |
+
+### Two rules this menu learned the hard way
+
+**Read the game's look; do not clone its rows.** A game option row is a label, a value readout, a
+layout group and sometimes a toggle, all wrapped around the control you actually want. Three
+successive attempts to clone one and delete the rest afterwards each missed something different,
+because each rested on a guess about a hierarchy nobody had inspected. `CaptureSliderSkin` takes the
+four sprites off it instead and rebuilds the row here, where the structure is known.
+
+**Cloned `MenuButton`s must be `MenuButtonType.Activate`.** Every other type calls `ForceDeselect()`
+in `OnSubmit`, which clears the EventSystem's selection — so pressing any toggle threw the highlight
+back to the screen's default row, and `ShowScreen` had no selection left to remember when a row
+opened a sub-menu.
 
 > Adding a new settings screen follows `BuildLoggingMenu` in `Screens.cs`, and gets instantiated
 > and built from `Lifecycle.cs`.
@@ -72,7 +85,8 @@ end of whichever file you happened to open.
 
 ## Standalone
 
-`ModConfig.cs` (config model + `ModPaths`), `LoggingManager.cs`, `HornetInput.cs`,
+`ModConfig.cs` (config model + `ModPaths` + `DifficultyPreset`, the three difficulty presets and
+the read-back that labels a hand-tuned set as Custom), `LoggingManager.cs`, `HornetInput.cs`,
 `ShadeInputConfig.cs`, `MenuStateUtility.cs`, `ShadeUnlockPopup.cs`, `ShadeUnlockPickup.cs`,
 `SystemRuntimeIsExternalInit.cs`.
 

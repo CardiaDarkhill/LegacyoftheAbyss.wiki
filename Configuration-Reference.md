@@ -20,18 +20,46 @@ read **once at startup** and applied as the Shade spawns, so edit the file with 
 
 | Field | Default | What it does |
 | --- | --- | --- |
-| `shadeEnabled` | `true` | Master switch for the Shade. |
+| `shadeEnabled` | `true` | Master switch for the Shade. Its pause-menu toggle lives under **Debug Options** — with the Shade AI in, removing the Shade outright is a testing tool rather than a setting. |
 | `shadeEnemyTargetingEnabled` | `true` | Lets alerted enemies chase, face and shoot the Shade instead of Hornet when it is the nearer target. Turns off both alerting and targeting. |
 | `shadeBossAttackSharingEnabled` | `true` | Makes a boss attack land on whoever is standing in it rather than always on Hornet. The Shade alone in the attack takes it and Hornet takes nothing; Hornet alone is affected exactly as in vanilla; both in it means both take it. Separate from the setting above because it reaches into hero damage, so it is the first thing to switch off if a boss behaves oddly — the Shade is still chased either way. |
 | `hornetControllerEnabled` | `true` | Hornet reads controller input. |
 | `hornetKeyboardEnabled` | `false` | Hornet reads keyboard input. |
-| `hornetDamageMultiplier` | `1.0` | Scales Hornet's damage. The menu exposes 0.2–2.0. |
-| `shadeDamageMultiplier` | `1.0` | Scales the Shade's damage over the same range. |
+| `hornetDamageMultiplier` | `1.0` | Scales Hornet's **needle** damage. The menu exposes 0.2–2.0. Was her whole damage before the split below. |
+| `hornetSilkSkillDamageMultiplier` | `1.0` | Scales everything of Hornet's that is not a needle strike — silk skills, tools, thrown damage — over the same range. |
+| `shadeDamageMultiplier` | `1.0` | Scales the Shade's **nail** damage. Was its whole damage, spells included. |
+| `shadeSpellDamageMultiplier` | `1.0` | Scales all six of the Shade's spells. |
 | `bindHornetHeal` | `3` | Masks Hornet restores per Bind. |
 | `bindShadeHeal` | `2` | Masks the Shade restores when Hornet Binds nearby. |
-| `focusHornetHeal` | `1` | Masks Hornet restores per Focus. |
+| `focusHornetHeal` | `1` | Masks Hornet restores when the Shade Focuses near her. `0` stops the Shade healing her at all. |
 | `focusShadeHeal` | `1` | Masks the Shade restores per Focus. |
+| `shadeMaskFraction` | `0.5` | The Shade's mask count as a share of Hornet's, rounded up, recomputed whenever she gains a mask. Stepped in tenths by the menu. The lowest step is not 10% but a flat **one mask** — see the note under [Difficulty presets](#difficulty-presets). |
+| `shadeFocusAtFullMasks` | `false` | Whether the Shade may channel Focus while on full masks. Off matches Hornet's own rule; on lets it spend SOUL purely to heal her. |
 | `shadeSkin` | `"Default"` | Selected skin folder name. See [[Skins]]. |
+
+Melee and casts are separate multipliers on each character so the presets below can weaken one
+without touching the other. Hornet's two are split at the point her damage is finally computed,
+using the same test the game itself uses to decide whether a hit counts as a nail hit.
+
+### Difficulty presets
+
+The **Difficulty** screen offers three presets, each of which writes *every* value in this section —
+they are complete states, not deltas, so selecting one always lands somewhere known. Nothing is
+stored to say which is selected: the menu reads the values back and shows the preset they match, or
+**Custom** when they match none.
+
+| Preset | What it sets |
+| --- | --- |
+| **Easy** | The shipped defaults. Vanilla Silksong with the Shade helping and nothing weakened to pay for it. |
+| **Normal** | All four damage multipliers to `0.8`; `bindHornetHeal` `2` and `bindShadeHeal` `1`. Aims to keep the vanilla difficulty curve with a second fighter on the field. |
+| **Abyss** | Normal, plus needle and nail to `0.6`, `focusHornetHeal` `0` and `shadeMaskFraction` `0.4`. Asks for sharper combat than vanilla. |
+
+`shadeMaskFraction`'s lowest step means "one mask, whatever Hornet has" rather than a literal tenth,
+because 10% of Hornet is one mask for most of a run and stops being one exactly when the run is
+hardest. The menu shows that step as **Always 1**.
+
+Assist Mode is on this screen too, but it is not a config field — it is per-save-slot Shade state,
+stored with the rest of the Shade's persistence. Changing it needs a Shade in the scene.
 
 ## Shade AI
 
@@ -149,6 +177,11 @@ See [[Reporting a Bug]] for the player flow and [[Bug Report System]] for the in
 `controllerDeadzone`. It is normally edited from the pause menu rather than by hand — see
 [[Controls and Bindings]].
 
+Assist Mode and the Shade AI switch used to be bindable here as `assistMode` and `toggleAi`. Both
+bindings are gone — assist mode is a row on **Difficulty** and the AI has its own screen — so those
+two keys are no longer read. An older `config.json` that still lists them is not a problem: the
+extra properties are ignored on load.
+
 ## Constants and clamping
 
 A few values are validated on load rather than trusted:
@@ -157,3 +190,5 @@ A few values are validated on load rather than trusted:
 - `bugReportHotkey` falls back to `"F8"` when blank or unparseable.
 - `shadeShadowParticleIntensity` is clamped to a maximum of `2`.
 - `controllerDeadzone` is clamped to `0.01`–`1.0`.
+- `shadeMaskFraction` is clamped to `0.1`–`1.0` **and snapped to the nearest tenth**, so a
+  hand-edited `0.55` cannot survive to be jumped by the first nudge of the menu's stepper.

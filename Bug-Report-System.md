@@ -23,7 +23,12 @@ is covered by `Tests/BugReportTests.cs`.
 1. Hotkey pressed (`bugReportHotkey`, default `F8`).
 2. **Screenshot is taken of the frame before the overlay drew** — this is the whole point of the
    ordering, so the bug is in the picture rather than the report panel.
-3. Game freezes; the IMGUI overlay takes the keyboard.
+3. Game freezes and the IMGUI overlay takes the keyboard: `Time.timeScale` to zero,
+   `InputHandler.StopAcceptingInput`, InControl disabled and the `EventSystem` disabled. All four,
+   because the first two are not enough on their own — `acceptingInput` only gates InputHandler's
+   gameplay branch, so with just those a report typed while paused changed settings under the
+   cursor, and one typed in play queued moves for Hornet to act out on submit. Every one of them is
+   a plain on/off switch, restored to what it was on close.
 4. State snapshot is collected.
 5. On `Ctrl+Enter`, the typed message, the snapshot, the log ring, the flight window and the
    screenshot are written to a new folder.
@@ -42,6 +47,20 @@ BepInEx/config/LegacyoftheAbyss/bug_reports/<yyyyMMdd>-<HHmmss>-<slug>/
 
 `flight.csv`'s `realtime` column lines up with the `t=` column in `log.txt` and with
 `events.csv`, so all three can be read side by side.
+
+### Snapshot rows that are not live state
+
+`report.md`'s **Where** table also carries decisions the mod made long before the hotkey was
+pressed. `Menu slider template` is the first: which of the game's rows the settings menu read its
+slider look from, and which sprites it got.
+
+That one is in the snapshot rather than the log for a specific reason. The menu is built within a
+couple of seconds of launch and the log ring only keeps the last few hundred lines, so by the time
+anyone presses F8 to report that the sliders look wrong, the line saying where they came from is
+long gone. Two round trips were spent guessing at it before it moved here.
+
+The general rule: **if a decision explains a class of bug and is made far from when the bug is
+noticed, put it in the snapshot, not the log.**
 
 ### `flight.csv` versus `events.csv`
 
@@ -99,6 +118,9 @@ reporter is not running and never throws into its caller. Two rules, both learne
 > **Anything that polls keys directly must respect it.** `LegacyHelper.Update` and
 > `ShadeInput.ShouldSuppressOption` already do. A new key handler that ignores it will fire on
 > every matching letter typed into a report.
+
+It covers the mod's own handlers. The *game's* input is stopped separately, by the four switches in
+the capture sequence above — this flag cannot help there, because nothing in Silksong reads it.
 
 ## Automatic exception reports
 

@@ -51,18 +51,6 @@ and wasteful. Instead I'd like to rework the compass to instead show the locatio
 Abyss pickups on the quick map. This removes the functional duplication, whilst also resolving the
 complaint many users had of some of our pickups being too hard to find.
 
-### Charm menu visual improvements — *Easy*
-
-- "This charm has not been discovered" text currently clips out of the menu frame
-- Charms that you have not yet acquired currently still display their notch cost on the shades notches
-when hovered
-- The undiscovered charm icons are currently far too big, need to like halve their size
-- All the heading text in the charms menu is all-caps, which is not how it looked in the first game
-- Helper text for equipping a charm currently just says to use the "J" key, should dynamically detect 
-which input devices are connected to the game and provide all possible options (So J/(A) if both a Xbox controller
-and a keyboard are connected. We can't just detect the last used device like most games, as both players are able to
-manipulate the charms menu, so both options need to be visible.
-
 ### Optional gravity — *Easy–Medium*
 
 The Shade's `Rigidbody2D` already runs with `gravityScale = 0f` and fully custom float/knockback
@@ -138,8 +126,9 @@ What remains is the part that needs level data the mod does not have:
 
 ### Enemy revamp - *Very Hard*
 
-The current implementation of difficulty settings for the mod is very basic, just modifying healing
-and damage dealt, a much better solution would be to modify each boss in the game to give them attacks
+The difficulty settings scale numbers - damage, healing, the Shade's mask count - and the presets
+built on them do the same. That is as far as tuning values can go: none of it changes what a boss
+*does*. A much better solution would be to modify each boss in the game to give them attacks
 that can meaningfully threaten 2 characters at once. For some enemies this wouldn't require changing much,
 as their attacks are already mostly targeting areas of the screen rather than your character themselves.
 However, other bosses, such as Lace, feel much less equipped to deal with the shade.

@@ -21,12 +21,15 @@ The default assumes Hornet is on a controller and the Shade is on mouse and keyb
 | Teleport to Hornet | `K` | — |
 | Focus (heal) | `H` | — |
 | Sprint | `Left Shift` | — |
-| Toggle assist mode | `0` | — |
-| Shade AI | `9` | — |
 | Command Shade | Middle mouse | Left stick click (first pad) |
 
 Up, down and side slashes each get their own key rather than being derived from a movement
 direction — a flying character cannot reliably express "slash downward" by holding down.
+
+Assist mode and the Shade AI switch used to be bindable here as well. Neither is any more: assist
+mode is a row on the **Difficulty** screen and the AI has its own screen, so there is nothing left
+to mis-hit mid-fight. An older `config.json` listing those two bindings still loads; they are simply
+ignored.
 
 ## Presets
 
@@ -52,21 +55,17 @@ Hornet's input mode.
 | Teleport | `Keypad 3` | — |
 | Focus | `Keypad Enter` | — |
 | Sprint | `Keypad 0` | — |
-| Assist mode | `Keypad 9` | — |
-| Shade AI | `Keypad 7` | — |
 | Command Shade | Middle mouse | — |
 
 ### Two Controllers — Shade layout
 
 Left stick to move, right bumper to cast, face buttons for the three nail directions and focus,
-left stick click to teleport, right trigger to sprint, right stick click for assist mode.
+left stick click to teleport, right trigger to sprint.
 
 ## Commanding an AI Shade
 
-Two of the bindings above control the *AI* rather than the Shade, so they keep working when
+One of the bindings above controls the *AI* rather than the Shade, so it keeps working when
 everything else is locked out.
-
-**Shade AI** toggles the driver on and off.
 
 **Command Shade** tells an AI-driven Shade where to stand. One button does all of it:
 
@@ -87,15 +86,28 @@ recalled halfway across a platforming section.
 
 ## When the AI is driving
 
-The Shade's own gameplay bindings — movement, nail, spells, focus, teleport, sprint and assist mode
-— **do nothing** while the AI drives it. There is no second player to take over from, and since
+The Shade's own gameplay bindings — movement, nail, spells, focus, teleport and sprint — **do
+nothing** while the AI drives it. There is no second player to take over from, and since
 `shadeAiVanillaControls` gives Hornet both devices back, those bindings would otherwise share a pad
 with hers and move them both at once.
 
-Still live: **Shade AI**, **Command Shade**, the debug bindings, and the Shade's charm-menu
-navigation (the lockout stands down whenever a Shade menu is open).
+Still live: **Command Shade**, the debug bindings, and the Shade's charm-menu navigation (the
+lockout stands down whenever a Shade menu is open).
 
-To drive the Shade by hand again, switch the AI off.
+To drive the Shade by hand again, switch the AI off on the **Shade AI** screen.
+
+## How a binding is named on screen
+
+Mouse buttons are shown as **LMB**, **RMB** and **MMB** rather than by Unity's zero-based enum
+names, which called the left button "Mouse 0".
+
+The charm menu's equip prompt is a special case: it names *every* way the charm under the cursor can
+be equipped right now — the Shade's own binding and Hornet's confirm button, e.g. `J / LMB / (A)` —
+with controller entries listed only while a controller is attached. It cannot follow the
+last-used device the way a single-player prompt would, because both players can work that pane and
+the device that moved the cursor is not necessarily the one about to press equip. The same reasoning
+governs the shoulder-button glyphs on the Difficulty screen: they show the pad's art whenever a pad
+is plugged in, rather than whichever device was touched last.
 
 ## Controller device selection
 
