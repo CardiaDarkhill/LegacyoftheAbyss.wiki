@@ -70,6 +70,12 @@ Because it is a JSON file next to the sprites, moving a charm somewhere else is 
 than a rebuild — see [[Asset and Data Paths]] for which copy of `Assets/` the game actually
 reads.
 
+**Wayward Compass** reads the same file. While it is equipped, every charm and notch you have not
+collected yet marks the room that holds it, on the quick map and the full map, from this same
+placement data. Pins are room-level rather than exact, and only appear in areas whose map you own
+— the game only draws map rooms for zones you have bought the map for, and a pin is a child of the
+room it marks. Shop and boss-drop placements have no fixed room, so they are not pinned.
+
 ## Saved data
 
 Charm unlocks, the equipped loadout, collected notches and notch capacity are stored per save

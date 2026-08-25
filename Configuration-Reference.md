@@ -101,6 +101,10 @@ HP threshold classified ordinary late-game enemies as bosses and emptied the met
 | `shadeSortingLayer` | `"Player"` | Sorting layer the Shade's sprite draws on. Blank falls back to whatever layer Hornet's own renderer uses. |
 | `shadeSortingOrderOffset` | `1` | Draw order within that layer. When the Shade shares Hornet's layer this is an offset from her order (`1` = just in front of her); on any other layer it is absolute. |
 | `shadeUseHornetMaterial` | `true` | Draws the Shade with a copy of Hornet's own sprite material, so scene darkness, tinting and appearance regions treat it as a character rather than an unlit overlay. |
+| `shadeLightEnabled` | `true` | Gives the Shade a copy of Hornet's light, so it lights dark rooms and stays visible away from her. |
+| `shadeLightIntensity` | `2.5` | Peak brightness multiplier, reached when the Shade is clear of Hornet's light. `1` matches her; above that saturates. |
+| `shadeLightRadiusScale` | `0.5` | Peak radius multiplier, reached at the edge of Hornet's light. `1` matches her radius. |
+| `shadeLightFalloffRadius` | `10.0` | World-unit distance from Hornet over which the two above fade in. `0` measures it from her own light instead. |
 | `shadeShadowParticlesEnabled` | `true` | Black-wisp emitter around the Shade, scaled by its current SOUL. |
 | `shadeShadowParticleIntensity` | `1.0` | Multiplier on that emitter, `0` (off) to `2` (twice the tuned density). |
 | `shadeSkinPreviewSmoothing` | `true` | Anti-aliases the large skin-selector preview. |
@@ -120,6 +124,22 @@ character layer to be occluded by them.
 does not control. The material is checked for a `_MainTex` property before use and falls back to
 `Sprites/Default` otherwise, so the failure mode to watch for is a Shade that renders *wrong*,
 not one that vanishes.
+
+### The Shade's light
+
+The Shade's light is a copy of Hornet's, so it matches the scene's own light colour without
+being tuned per area. Both `shadeLightIntensity` and `shadeLightRadiusScale` are the values
+reached when the Shade is *clear* of her light; both fade to nothing at her side. Two overlapping
+lights wash the pair out, and the Shade only needs to light what she is not lighting.
+
+`shadeLightFalloffRadius` sets the distance that fade happens over. Setting it to `0` measures
+Hornet's light instead, which reads larger than the light looks — these sprites carry a wide soft
+falloff whose outer reaches are nearly transparent — so the fade completes more slowly than
+expected. Raise the falloff radius to make the Shade's light hold back for longer, lower it to
+bring the light up sooner.
+
+If the Shade produces no light at all, check the log for `Hornet's hero light could not be
+resolved`, which means the copy was never made.
 
 ## Notifications
 

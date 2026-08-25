@@ -27,29 +27,9 @@ Some enemies do appear to still ignore the Shade while others attack it. This wi
 fine-tooth testing run over a full playthrough to work out what is ignoring it and fix those case
 by case.
 
-### The Charms menu "sliding" animation is broken
-
-When pressing a hotkey or controller button that navigates from one inventory screen to another,
-the game plays a slide animation, moving the old menu out of focus and the new one in. Our charms
-menu just snaps into view instead, which looks janky.
-
-
-### The shade does not properly work as a light source
-
-The intent is that the shade functions as a light source in the same way that Hornet does, though to a much lesser extent.
-Currently, when the Shade is too far away from Hornet in most dark rooms, it's completely in the dark and unable to be seen.
-
 ---
 
 ## Planned features
-
-### Wayward Compass rework — *Medium?*
-
-Currently Wayward compass is completely duplicative with Hornet's own compass tool. This makes
-sense due to that being has the charm worked in the first Hollow Knight game, but it's duplicative
-and wasteful. Instead I'd like to rework the compass to instead show the location of Legacy of the
-Abyss pickups on the quick map. This removes the functional duplication, whilst also resolving the
-complaint many users had of some of our pickups being too hard to find.
 
 ### Shade AI — *what is left is reading the level*
 
