@@ -107,9 +107,9 @@ spell earns it, steps out of what would hurt it, heals both of you, and takes po
 Currently the Shade AI's solution to enemies producing very fast, large hitboxes for an attack (Lace
 Swinging her sword, Dock Workers attack with their spear, etc) is to simply... just get hit. I want to
 implement an option that allows the shade to ignore hits like this for the first few frames, to simulate
-a human player recognizing the telegraphs of these attacks and dodging away slightly earlier.)
+a human player recognizing the telegraphs of these attacks and dodging away slightly earlier.
 At default settings, the shade will still get hit by many of these attacks, otherwise you may as well
-just make the shade invincible, but when just just barely gets clipped by attacks like this, it's given a
+just make the shade invincible, but when they just barely get clipped by attacks like this, it's given a
 few frames to dodge away in a way that looks believable.
 
 What remains is the part that needs level data the mod does not have:
