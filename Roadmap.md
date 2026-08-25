@@ -51,6 +51,44 @@ and wasteful. Instead I'd like to rework the compass to instead show the locatio
 Abyss pickups on the quick map. This removes the functional duplication, whilst also resolving the
 complaint many users had of some of our pickups being too hard to find.
 
+### Shade AI — *what is left is reading the level*
+
+Stages 1 and 2 have shipped: the Shade picks targets, closes, attacks, spends SOUL only where a
+spell earns it, steps out of what would hurt it, heals both of you, and takes position orders. See
+[[Playing the Shade]] for what it does and [[Configuration Reference]] for the `shadeAi*` settings.
+
+- **Shade AI "cheatiness" slider** *(Easy for simple implementation, Medium for a better one) - 
+Currently the Shade AI's solution to enemies producing very fast, large hitboxes for an attack (Lace
+Swinging her sword, Dock Workers attack with their spear, etc) is to simply... just get hit. I want to
+implement an option that allows the shade to ignore hits like this for the first few frames, to simulate
+a human player recognizing the telegraphs of these attacks and dodging away slightly earlier.
+At default settings, the shade will still get hit by many of these attacks, otherwise you may as well
+just make the shade invincible, but when they just barely get clipped by attacks like this, it's given a
+few frames to dodge away in a way that looks believable.
+
+What remains is the part that needs level data the mod does not have:
+
+- **Gap and hazard detection** *(Hard, exploratory)* — the Shade already drops into a pogo-friendly
+  position ahead of and below Hornet whenever she leaves the ground, which covers the useful half of
+  the original Stage 3 by geometry alone. The unbuilt half is *recognising* a gap: knowing that a
+  particular jump needs help rather than offering a platform on every jump. That needs a way to read
+  level geometry and gap data that does not exist in the mod today.
+- **Routing past what it cannot see** — `ShadeAiNavigator` is local steering. It sweeps ahead and
+  fans around what it hits, which handles corners, pillars and enemy hitboxes, but a concave dead
+  end still holds it until the stuck detector turns it round. A real path search needs the same
+  level data as the point above, which is why the two are one item rather than two.
+
+
+
+## Out of project scope
+
+Below are some ideas that were considered or scoped out during development, some of which would likely result
+in a better mod. However, many of these ideas would either require a colossal amount of design/art/code work
+or are simply not a good fit for a hobby project like this.
+Whilst some of these may be revisited some day (Thus their remaining presence on the roadmap), the current intent
+is that these features will not be developed.
+
+
 ### Optional gravity — *Easy–Medium*
 
 The Shade's `Rigidbody2D` already runs with `gravityScale = 0f` and fully custom float/knockback
@@ -97,33 +135,6 @@ that currently assume "the" Shade will need to iterate a collection instead.
 
 > **Do not attempt the three-Shade case directly.** Get one-in-a-list solid first.
 
-### Shade AI — *what is left is reading the level*
-
-Stages 1 and 2 have shipped: the Shade picks targets, closes, attacks, spends SOUL only where a
-spell earns it, steps out of what would hurt it, heals both of you, and takes position orders. See
-[[Playing the Shade]] for what it does and [[Configuration Reference]] for the `shadeAi*` settings.
-
-- **Shade AI "cheatiness" slider** *(Easy for simple implementation, Medium for a better one) - 
-Currently the Shade AI's solution to enemies producing very fast, large hitboxes for an attack (Lace
-Swinging her sword, Dock Workers attack with their spear, etc) is to simply... just get hit. I want to
-implement an option that allows the shade to ignore hits like this for the first few frames, to simulate
-a human player recognizing the telegraphs of these attacks and dodging away slightly earlier.
-At default settings, the shade will still get hit by many of these attacks, otherwise you may as well
-just make the shade invincible, but when they just barely get clipped by attacks like this, it's given a
-few frames to dodge away in a way that looks believable.
-
-What remains is the part that needs level data the mod does not have:
-
-- **Gap and hazard detection** *(Hard, exploratory)* — the Shade already drops into a pogo-friendly
-  position ahead of and below Hornet whenever she leaves the ground, which covers the useful half of
-  the original Stage 3 by geometry alone. The unbuilt half is *recognising* a gap: knowing that a
-  particular jump needs help rather than offering a platform on every jump. That needs a way to read
-  level geometry and gap data that does not exist in the mod today.
-- **Routing past what it cannot see** — `ShadeAiNavigator` is local steering. It sweeps ahead and
-  fans around what it hits, which handles corners, pillars and enemy hitboxes, but a concave dead
-  end still holds it until the stuck detector turns it round. A real path search needs the same
-  level data as the point above, which is why the two are one item rather than two.
-
 ### Enemy revamp - *Very Hard*
 
 The difficulty settings scale numbers - damage, healing, the Shade's mask count - and the presets
@@ -146,6 +157,7 @@ classes, FSMs or assets exist in this game. This is a from-scratch boss build, n
   separate from the engineering.
 
 Prototype it standalone before wiring it into the actual cutscene.
+
 
 ---
 
