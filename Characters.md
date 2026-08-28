@@ -24,14 +24,16 @@ abilities unlock from Hornet's own progression:
 | Knight ability | Unlocks when Hornet has |
 | --- | --- |
 | Mothwing Cloak (dash) | Sprint |
-| Crystal Heart | Sprint |
 | Mantis Claw (wall cling) | Wall climb |
 | Double Jump | Double jump |
 | Shade Cloak | Harpoon Dash |
-| Nail arts | Charge Slash |
 | Vengeful Spirit → Shade Soul | Needle Throw → Silk Charge |
 | Desolate Dive → Descending Dark | Parry → Silk Boss Needle |
 | Howling Wraiths → Abyss Shriek | Thread Sphere → Silk Bomb |
+
+Knight in Silksong also syncs Crystal Heart, nail arts and the Dream Nail. None of those are
+implemented for a companion here, so they are deliberately absent from the mapping rather than
+carried as flags nothing reads.
 
 Jump is its own binding under [[Controls and Bindings]] — the Shade never needed one, so it is
 bound to keys nothing else uses.
