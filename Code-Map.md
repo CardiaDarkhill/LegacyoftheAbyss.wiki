@@ -27,7 +27,10 @@ end of whichever file you happened to open.
 | `ShadeSettingsMenu.cs` | Class declaration, fields/constants, logging helpers, `CancelTarget` enum |
 | `ShadeSettingsMenu.Drivers.cs` | Nested MonoBehaviour drivers — `CancelRouter`, slider/toggle/stepper/charm-button drivers, `CharmMenuController`, `DifficultyMenuController`, `PaneSwitchDriver`, `PanePromptGlyphDriver`, `PointerSelectDriver`, `BindingMenuDriver`, `ShadeToggleDriver`, `RowHighlightDriver`, `MenuFocusDriver` — and their notify/preset-apply helpers |
 | `ShadeSettingsMenu.Widgets.cs` | Reusable widget construction: fallback sprites, `CreateGameSliderTemplate`/`StripToSliderParts` and the plain fallback, `SliderUnitScale`/`ScaleRectTree`, animator cloning, shadow/text style capture and apply, navigation wiring, `CreateSlider`/`CreateToggle` |
-| `ShadeSettingsMenu.Screens.cs` | Screen construction: `DestroyScreens`/`StripTemplateComponents`/`InitializeScreen`, content root and back button, `CreateMenuButton`, `BuildMainMenu`/`BuildCharmsMenu`/`BuildDifficultyMenu`/`BuildControlsMenu`/`BuildLoggingMenu`/`BuildShadeAiMenu`/`BuildShadeAiAdvancedMenu`, the description footer, show/hide helpers, `HandlePauseToggle` |
+| `ShadeSettingsMenu.Screens.cs` | Screen scaffolding shared by every screen: `DestroyScreens`/`StripTemplateComponents`/`InitializeScreen`, content root and back button, `CreateMenuButton`, button rows and selection memory, the show/hide navigation and `HandlePauseToggle` |
+| `ShadeSettingsMenu.Menus.cs` | The shorter screens: `BuildMainMenu`, `BuildCharmsMenu`, `BuildLoggingMenu`, `BuildShadeAiMenu`, `BuildShadeAiAdvancedMenu`, the description footer and `FinishOptionsScreen` |
+| `ShadeSettingsMenu.Difficulty.cs` | `BuildDifficultyMenu` and the settings it steps through — mask fraction, assist mode, presets, the header line and that screen's navigation |
+| `ShadeSettingsMenu.Controls.cs` | `BuildControlsMenu` — the binding rows and the navigation wiring between their columns |
 | `ShadeSettingsMenu.Lifecycle.cs` | Top-level entry points: `Build`, `Inject`, `Show`, `HideImmediate`, `Hide`, `Clear`; plus the game-asset lookups the screens are built from — `FindGameSliderTemplate` and `ResolvePaneButtonSkin` |
 
 ### Three rules this menu learned the hard way
@@ -56,7 +59,8 @@ glyph resolved at build time showed keyboard key caps to a controller player for
 `PanePromptGlyphDriver` subscribes to `InputHandler.RefreshActiveControllerEvent` and redraws on
 `OnEnable` as well, for what changed while the screen was shut.
 
-> Adding a new settings screen follows `BuildLoggingMenu` in `Screens.cs`, and gets instantiated
+> Adding a new settings screen follows `BuildLoggingMenu` in `Menus.cs`, and gets instantiated
+
 > and built from `Lifecycle.cs`.
 
 ## `LegacyHelper.ShadeController` — the Shade itself
