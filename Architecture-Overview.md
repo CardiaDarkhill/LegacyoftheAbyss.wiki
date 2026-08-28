@@ -31,7 +31,9 @@ The Shade itself is `LegacyHelper.ShadeController`, a nested partial class split
 | `Combat` | Physics setup, damage intake, Sharp Shadow hitbox, knockback, death |
 | `Slash` | Nail attacks and projectiles |
 | `Spells` | Fury aura, spell casts, unlock/upgrade gating, VFX |
-| `FocusAndAudio` | Focus heal, Baldur Shell, SFX, point light, teleport channel |
+| `Focus` | Focus heal, Baldur Shell, the focus aura's light resources, teleport channel |
+| `Audio` | WAV loading, clip name-matching, focus and spell playback |
+| `AggroProxy` | The trigger proxy that makes enemies notice the Shade |
 | `Charms` | Charm-driven stat mutation |
 | `Persistence` | Save/load hooks |
 | `ShadowParticles` | The black-wisp emitter |

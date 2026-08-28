@@ -67,9 +67,11 @@ glyph resolved at build time showed keyboard key caps to a controller player for
 | `…ShadeController.Fields.cs` | State fields and animation data |
 | `…ShadeController.Movement.cs` | `Update`/`FixedUpdate`, leash and movement maths (dynamic leash limits, axis clamping), `HandleMovementAndFacing`, sprint unlock/burst, fury-mode toggle |
 | `…ShadeController.Combat.cs` | Physics setup, collision-ignore management, damage intake (`OnCollisionEnter2D`/`OnTriggerEnter2D`/`TryProcessDamageHero`), Sharp Shadow dash hitbox, teleport/scene-transition protection, knockback, damage resolution and death |
-| `…ShadeController.Slash.cs` | Nail attacks and projectile combat |
+| `…ShadeController.Slash.cs` | Nail attacks and projectile combat. Both slash paths clone one of Hornet's own slashes and hand it to the shared `ConfigureSpawnedSlash`, which strips what makes it hers |
 | `…ShadeController.Spells.cs` | Fury aura, dash SFX trigger, `HandleFire`/`HandleShriek`, Descending Dark cast, spell unlock/upgrade checks, AoE/shriek/quake/descend VFX |
-| `…ShadeController.FocusAndAudio.cs` | Focus heal, Baldur Shell renderer/animation, SFX loading and playback, shade point-light setup/sync, teleport channel handling, `AggroProxyTracker`, hornet nail damage lookup |
+| `…ShadeController.Focus.cs` | Focus heal, Baldur Shell renderer/animation, the focus aura's shared light resources, teleport channel handling |
+| `…ShadeController.Audio.cs` | Every sound the Shade makes: WAV loading from the mod's Assets folder, name-matching against the game's loaded clips, and the focus/spell playback helpers |
+| `…ShadeController.AggroProxy.cs` | `AggroProxyTracker` — the trigger proxy that makes enemies notice the Shade inside `AlertRange` and `TrackTriggerObjects` volumes |
 | `…ShadeController.Charms.cs` | Charm-driven stat mutation |
 | `…ShadeController.Persistence.cs` | Save/load hooks |
 | `…ShadeController.ShadowParticles.cs` | The black-wisp emitter and its spawn box |
@@ -82,7 +84,9 @@ glyph resolved at build time showed keyboard key caps to a controller player for
 | File | Holds |
 | --- | --- |
 | `LegacyHelper.Core.cs` | `BaseUnityPlugin` entry point, Harmony/HUD/spawn wiring, `Update` |
-| `LegacyHelper.Patches.cs` | The Harmony patches — the largest file in the project |
+| `LegacyHelper.Patches.cs` | The Harmony patches that are not input-related — damage and hitbox interception, scene and pause lifecycle, the inventory pane, hero heal/bind, nail and spell hooks |
+| `LegacyHelper.Patches.InputDevices.cs` | Keeping a device reserved for the Shade: `InputDeviceBlocker`, which `InputDevice`s and `HeroActions` the game may see, and the rebinding paths that would hand a reserved device back |
+| `LegacyHelper.Patches.MenuInput.cs` | `MenuInputBridge` — letting the Shade's reserved device drive menus by adding its bindings to the game's menu actions and removing them again before anything saves to `GameSettings` |
 | `LegacyHelper.ShadeRendering.cs` | Sorting layer, draw order, Hornet material clone, `ResolveHornetBodyRenderer` |
 | `LegacyHelper.EnemyTargeting.cs` | `EnemyAiRetargeting` — borrowing PlayMaker target fields |
 | `LegacyHelper.ShadeAggroTargeting.cs` | The should-this-enemy-prefer-the-Shade decision |
