@@ -87,7 +87,7 @@ is covered and what is not.
 ## Charms, skins and controls
 
 - [[Shade Charms]] — the Shade has its own charm inventory, notches and overcharming.
-- [[Skins]] — alternate Shade appearances, including your own.
+- [[Characters]] — playing as the Knight instead, and alternate Shade appearances.
 - [[Controls and Bindings]] — default bindings and the four control presets.
 
 ## Where the Shade's progress is saved

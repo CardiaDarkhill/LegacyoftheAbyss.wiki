@@ -24,7 +24,7 @@ Requires [BepInExPack for Silksong](https://thunderstore.io/c/hollow-knight-silk
 | [[Playing the Shade]] | The full moveset — flight, nail, spells, healing, revives, pogo, assist mode, and letting it play itself |
 | [[Controls and Bindings]] | Default bindings, the four control presets, controller device selection |
 | [[Shade Charms]] | The charm roster, notches, and how charms are found in the world |
-| [[Skins]] | Switching skins, and adding your own |
+| [[Characters]] | Choosing the Shade or the Knight, switching skins, and adding your own |
 | [[Configuration Reference]] | Every field in `config.json`, what it does and when it is read |
 | [[Reporting a Bug]] | The F8 in-game reporter and what it captures |
 | [[FAQ]] | Difficulty, progression skips, art, redistribution, AI use |

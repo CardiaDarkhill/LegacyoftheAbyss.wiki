@@ -81,6 +81,8 @@ glyph resolved at build time showed keyboard key caps to a controller player for
 | `…ShadeController.Ai.cs` | The AI driver: builds the snapshot the brain reads, publishes its plan as synthesised input, threat scanning, attack-rate cap, SOUL reserve, and the `shade-ai` event lines |
 | `…ShadeController.AiCommand.cs` | The **Command Shade** reticle and the order behind it — state machine, mouse/stick aiming, the generated reticle sprite |
 | `…ShadeController.Diagnostics.cs` | Shade-side diagnostic helpers |
+| `…ShadeController.KnightMovement.cs` | The Knight's platformer body: gravity and ground/wall probing, jump with coyote time and buffering, dash (Mothwing and Shade Cloak), wall slide and wall jump, the pogo bounce, swept collision, the teleport leash, and its tk2d animation state |
+| `…ShadeController.CharmSummonEffects.cs` | Flukenest, Spore Shroom and Gathering Swarm's toggles, plus `SpawnCharmDamageBurst`, the damage volume Defender's Crest and Thorns of Agony also use |
 
 ## `LegacyHelper` — plugin and glue
 
@@ -134,6 +136,30 @@ everything that needs the scene lives on the driver side.
 > The AI adds no new movement or combat code. It synthesises input, so every existing handler —
 > `CaptureMovementInput`, `HandleNailAttack`, `HandleFire`, `HandleShriek`, `HandleDescendingDark`,
 > `HandleFocus` — drives it without knowing.
+
+## `Shade/Knight/` — the Knight character
+
+| File | Holds |
+| --- | --- |
+| `KnightAssets.cs` | Loading the Knight asset bundle, and the shader repair without which every bundled material draws magenta. Lazy: the bundle is only read when a companion actually wears the Knight |
+| `KnightView.cs` | The bundled rig instantiated under a companion body, stripped of everything that would try to *be* a hero, and played by clip name |
+| `KnightAbilities.cs` | `HornetProgressSnapshot` in, `KnightAbilities` out — the Hornet→Knight unlock table. **No Unity object access**, covered by `Tests/KnightAbilityMapTests.cs` |
+
+## Companions — the multi-shade model
+
+| File | Holds |
+| --- | --- |
+| `Shade/ShadeCompanion.cs` | One companion's own state: character, skin, health/soul, charms, body and controller |
+| `Shade/ShadeCompanionRegistry.cs` | Every companion, keyed by slot. `Primary` is slot 0, which always exists so `ShadeRuntime`'s static API has something to delegate to |
+| `Shade/ShadeCharacter.cs` | `ShadeCharacterId`, the render backends, and the character catalogue |
+| `Shade/ShadeCharacterManager.cs` | Reading and writing the per-slot character choice in `config.json` |
+| `Shade/ShadeCharmSummons.cs` | Spawning and dismissal for the summoning charms, keyed per controller |
+| `LegacyHelper.ShadeCharmMinion.cs` | The minion itself — orbit, chase and contact damage |
+
+> `ShadeRuntime` is a facade over the **primary** companion, not a singleton store any more.
+> Anything that broadcasts — a setting change, an enemy choosing a target, a heal — must walk
+> `ShadeController.ActiveInstances` or `ShadeCompanionRegistry.All`; `PrimaryInstance` is only for
+> questions that genuinely concern one companion.
 
 `Shade/` and `Diagnostics/` are covered on [[Architecture Overview]] and
 [[Bug Report System]] respectively.

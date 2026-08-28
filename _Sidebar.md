@@ -5,7 +5,7 @@
 - [[Playing the Shade]]
 - [[Controls and Bindings]]
 - [[Shade Charms]]
-- [[Skins]]
+- [[Characters]]
 - [[Configuration Reference]]
 - [[Reporting a Bug]]
 - [[FAQ]]

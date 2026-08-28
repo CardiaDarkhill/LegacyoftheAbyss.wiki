@@ -78,17 +78,41 @@ Everything persistent lives under `Shade/`:
 
 | Type | Role |
 | --- | --- |
-| `ShadeRuntime` | Mediates cross-scene state, notifications, and charm loadouts |
+| `ShadeCompanionRegistry` | Every companion, keyed by slot; owns the per-companion state below |
+| `ShadeCompanion` | One companion's character, skin, health/soul, charms, body and controller |
+| `ShadeRuntime` | Cross-scene state, notifications and charm loadouts **for the primary companion** |
 | `ShadePersistentState` | Health, soul, charm unlocks, notches, notch capacity |
 | `ShadeSaveSlotRepository` | Save-slot separation and on-disk storage |
 | `ShadeCharmInventory` + `ShadeCharmDefinition` | Charm effects and derived stats |
 | `ShadeCharmPlacementDatabase` / `…Service` / `…Placer` + `Placements/` | Where charms appear in the world |
 | `ShadeSkinManager` / `ShadeSkinDefinition` | Skin discovery and sheet resolution |
+| `ShadeCharacter` / `ShadeCharacterManager` | The Shade/Knight catalogue and the per-slot choice |
 | `ShadeSpriteSmoothing`, `ShadeVisualTuning` | Resampling and particle/curve constants |
 
-> **Single-Shade assumption.** `ShadeRuntime`, `ShadePersistentState`, `ShadeCharmInventory` and
-> the `LegacyHelper.helper` field are all static/singleton — the whole process assumes exactly one
-> Shade exists. This is the blocker for multi-Shade support; see [[Roadmap]].
+> **There is no single-Shade assumption any more.** Health, soul, charms, character and body are
+> per-`ShadeCompanion`; `ShadeRuntime` keeps its static API but delegates to the primary companion,
+> and `LegacyHelper.helper` is gone. Spawning more than one companion is not wired up yet, but the
+> model beneath it holds many.
+>
+> The trap this leaves is subtler than the one it replaced: **`ShadeRuntime.Charms` and
+> `ShadeController.PrimaryInstance` are the primary's, not "the" companion's.** Anything that
+> scales a companion's own stats must read `ShadeCompanion.Charms` (the controller exposes
+> `OwnCharms`), and anything that broadcasts must walk `ShadeController.ActiveInstances`. Reading
+> the primary where you meant "each" is silent and looks exactly like the feature not working.
+
+## Characters
+
+A companion is a Shade or a Knight, chosen per slot. The two share one `ShadeController` — so
+charms, damage, persistence and the HUD are common — and diverge in two places:
+
+- **Movement.** The Shade flies on a leash with gravity off; the Knight is a platformer body with
+  its own step in `…ShadeController.KnightMovement.cs`, branched from `HandleMovementAndFacing`.
+- **Rendering.** `ShadeRenderBackend.SpriteSheets` is the Shade's flat sheets; the Knight drives a
+  `tk2dSpriteAnimator` out of an asset bundle. Anything drawing a companion has to branch on the
+  backend rather than assume sheets.
+
+The Knight's abilities are gated on Hornet's progression through `KnightAbilityMap`, following the
+Knight in Silksong mod's own sync table. See [[Characters]].
 
 ## UI
 

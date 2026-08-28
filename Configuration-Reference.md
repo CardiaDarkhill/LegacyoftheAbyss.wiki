@@ -35,7 +35,8 @@ read **once at startup** and applied as the Shade spawns, so edit the file with 
 | `focusShadeHeal` | `1` | Masks the Shade restores per Focus. |
 | `shadeMaskFraction` | `0.5` | The Shade's mask count as a share of Hornet's, rounded up, recomputed whenever she gains a mask. Stepped in tenths by the menu. The lowest step is not 10% but a flat **one mask** — see the note under [Difficulty presets](#difficulty-presets). |
 | `shadeFocusAtFullMasks` | `false` | Whether the Shade may channel Focus while on full masks. Off matches Hornet's own rule; on lets it spend SOUL purely to heal her. |
-| `shadeSkin` | `"Default"` | Selected skin folder name. See [[Skins]]. |
+| `shadeSkin` | `"Default"` | Selected skin folder name. See [[Characters]]. |
+| `companionCharacters` | `[]` | Character per companion slot, indexed by slot (0 is the original Shade). `"Shade"` or `"Knight"`; missing or unknown entries fall back to the Shade. See [[Characters]]. |
 
 Melee and casts are separate multipliers on each character so the presets below can weaken one
 without touching the other. Hornet's two are split at the point her damage is finally computed,

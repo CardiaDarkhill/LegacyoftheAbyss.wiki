@@ -20,11 +20,17 @@ The default assumes Hornet is on a controller and the Shade is on mouse and keyb
 | Nail down | `Q` | — |
 | Teleport to Hornet | `K` | — |
 | Focus (heal) | `H` | — |
-| Sprint | `Left Shift` | — |
+| Sprint / Dash | `Left Shift` | — |
+| Jump (Knight) | `L` | — |
 | Command Shade | Middle mouse | Left stick click (first pad) |
 
 Up, down and side slashes each get their own key rather than being derived from a movement
 direction — a flying character cannot reliably express "slash downward" by holding down.
+
+**Jump** only does anything for a companion set to the Knight ([[Characters]]); the Shade flies and
+has nothing to jump with. It is bound to keys and buttons the Shade does not use, so the two
+characters share one set of bindings without conflicting. **Sprint** doubles as the Knight's dash,
+which is why it is labelled "Sprint / Dash".
 
 Assist mode and the Shade AI switch used to be bindable here as well. Neither is any more: assist
 mode is a row on the **Difficulty** screen and the AI has its own screen, so there is nothing left
@@ -54,13 +60,14 @@ Hornet's input mode.
 | Nail down | `Keypad 5` | — |
 | Teleport | `Keypad 3` | — |
 | Focus | `Keypad Enter` | — |
-| Sprint | `Keypad 0` | — |
+| Sprint / Dash | `Keypad 0` | — |
+| Jump (Knight) | `Keypad .` | — |
 | Command Shade | Middle mouse | — |
 
 ### Two Controllers — Shade layout
 
 Left stick to move, right bumper to cast, face buttons for the three nail directions and focus,
-left stick click to teleport, right trigger to sprint.
+left stick click to teleport, right trigger to sprint, left bumper to jump.
 
 ## Commanding an AI Shade
 

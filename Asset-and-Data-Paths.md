@@ -50,11 +50,23 @@ is why a mis-extracted Thunderstore zip produces a silently texture-less Shade.
 
 Shade sheets live in `Assets/Knight_Shade_Sprites/`; alternate skins in
 `Assets/Knight_Shade_Sprites/Skins/<Skin Name>/` and only need the sheets they override. See
-[[Skins]].
+[[Characters]].
 
 All sheet loading must stay routed through `LoadShadeSprites` in
 `LegacyHelper.ShadeController.Core.cs`, or skin switching silently stops working for the new
 sheet.
+
+## The Knight bundle
+
+The Knight does not use sheets. Its art is a Unity asset bundle at `Assets/Knight/knight.bundle`
+(~54 MB), beside `shader.bundle` and `MaterialShaderMap.json`, loaded lazily by `KnightAssets` the
+first time a companion actually wears the Knight. If the folder is absent the companion falls back
+to the Shade and logs why.
+
+`MaterialShaderMap.json` maps each bundled material to a shader **by name**, and the repair it
+drives is not optional: a bundled material keeps only its shader's name, and without re-pointing
+it at one of the game's live shaders the whole Knight renders magenta. Shaders are collected
+across scene loads, because a shader cannot be found until a scene using it has loaded.
 
 ## Logs
 

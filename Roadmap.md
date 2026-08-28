@@ -95,25 +95,27 @@ Depends on how the Shade-follows-Hornet binding lands — including the Shade do
 side during locked-control states — since that is the same binding this option would need to
 loosen.
 
-### Multiple Shades, up to three — *Hard; the real architectural project*
+### Multiple Shades, up to three — *Medium; the groundwork has landed*
 
-Blocked on the multi-shade groundwork that was deliberately deferred during the refactor:
-`ShadeRuntime`, `ShadePersistentState`, `ShadeCharmInventory` and the `LegacyHelper.helper` field
-are all static/singleton — the whole process assumes exactly one Shade exists.
+Steps 1–3 of the old plan are done. State is per-`ShadeCompanion` behind
+`ShadeCompanionRegistry`, `ShadeRuntime` delegates to the primary rather than owning a singleton,
+`LegacyHelper.helper` is gone, and the Harmony patches and settings screens that assumed "the"
+Shade now iterate. Each companion carries its own health, soul, charms and character, and the
+design question of shared-versus-independent loadouts is settled: **independent**.
 
-The plan stands as written:
+What is left is actually spawning them:
 
-1. Wrap the current single Shade in a list-of-one.
-2. Migrate static call sites to route through it.
-3. Get *that* fully working and tested.
-4. Only then extend to 2–3.
+1. A UI for how many companions to run, and a companion picker on the Characters and Charms
+   screens — both currently configure the primary.
+2. Per-companion persistence. `ShadeSaveSlotRepository` still stores one companion's record per
+   save slot; secondaries keep their loadout in memory only.
+3. A HUD for companions past the first. `ShadeController.OwnsHud` currently lets only the primary
+   drive the readouts, because a second one would overwrite them every frame.
+4. Input routing, so each companion answers to its own device.
 
-Once that is in place, decide whether all Shades share one charm loadout/config or have
-independent ones — a design question, not just engineering, and it affects the scope of
-`ShadeSettingsMenu` and `ShadeInventoryPane` too. The Harmony patches in `LegacyHelper.Patches.cs`
-that currently assume "the" Shade will need to iterate a collection instead.
-
-> **Do not attempt the three-Shade case directly.** Get one-in-a-list solid first.
+> The trap while doing this: `ShadeRuntime.Charms` and `ShadeController.PrimaryInstance` are the
+> *primary's*. Reading either where you meant "each companion" is silent — see
+> [[Architecture Overview]].
 
 ### Enemy revamp - *Very Hard*
 

@@ -4,12 +4,15 @@ The Shade has its own charm inventory, its own notches, and its own overcharm ru
 separate from Hornet's tools and crests. Open it from the inventory (the Shade gets its own pane
 alongside the game's) or from **Pause menu → Shade settings → Charms**.
 
+Charms belong to the companion, not to the Shade specifically: a companion set to the Knight
+(see [[Characters]]) wears the same roster with the same effects.
+
 Charms are found in the world rather than granted. The Shade starts with **3 notches** and gains
 more by collecting notch pickups; capacity is capped at 11 (The UI can support up to 20, however).
 
 ## The roster
 
-Thirty-two charms, all drawn from the first game.
+Forty-two charms, all drawn from the first game.
 
 | Charm | Notches |
 | --- | --- |
@@ -45,6 +48,19 @@ Thirty-two charms, all drawn from the first game.
 | Hiveblood | 4 |
 | Kingsoul | 5 |
 | Void Heart | 0 |
+| Gathering Swarm | 1 |
+| Defender's Crest | 1 |
+| Spore Shroom | 1 |
+| Thorns of Agony | 1 |
+| Dream Wielder | 1 |
+| Weaversong | 2 |
+| Glowing Womb | 2 |
+| Grimmchild | 2 |
+| Flukenest | 3 |
+| Dreamshield | 3 |
+
+The last ten were brought across from the Knight in Silksong mod, with its author's permission.
+Five are sold by the Bonebottom shopkeeper and five by Grindle, rather than resting in the world.
 
 ## Overcharming
 
@@ -91,6 +107,11 @@ Charm effects are declared once, in `Shade/ShadeCharmInventory.Definitions.cs`, 
 - **ability toggles** — flags such as Sharp Shadow's dash hitbox or Baldur Shell;
 - **hooks** — callbacks for charms whose behaviour is conditional (Fury of the Fallen sets a
   conditional nail-damage multiplier as health changes, for instance).
+
+The summoning charms — Weaversong, Glowing Womb, Grimmchild and Dreamshield — go through
+`Shade/ShadeCharmSummons.cs`, which keys its minions per controller so two companions wearing the
+same charm each keep their own. Defender's Crest, Thorns of Agony and Spore Shroom share
+`SpawnCharmDamageBurst`, differing only in radius, damage and trigger.
 
 Adding a modifier means extending these classes rather than special-casing it at the point of
 use, so stat calculations stay consistent. `Tests/ShadeCharmInventoryTests.cs`,
