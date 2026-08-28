@@ -60,7 +60,6 @@ glyph resolved at build time showed keyboard key caps to a controller player for
 `OnEnable` as well, for what changed while the screen was shut.
 
 > Adding a new settings screen follows `BuildLoggingMenu` in `Menus.cs`, and gets instantiated
-
 > and built from `Lifecycle.cs`.
 
 ## `LegacyHelper.ShadeController` — the Shade itself
