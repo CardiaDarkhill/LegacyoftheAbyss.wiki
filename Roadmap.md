@@ -117,6 +117,14 @@ What is left is actually spawning them:
 > *primary's*. Reading either where you meant "each companion" is silent — see
 > [[Architecture Overview]].
 
+### AI for the Knight — *out of scope for now*
+
+The AI drives a companion by synthesising input, which works because the Shade flies. The Knight
+has to platform to where it is going, and the brain has no jump planning, so the AI is switched off
+outright whenever the Knight is equipped rather than left to walk into walls. Giving it real
+pathfinding — jump arcs, ledge reachability, wall-cling routes — is its own project and is not
+currently planned.
+
 ### Enemy revamp - *Very Hard*
 
 The difficulty settings scale numbers - damage, healing, the Shade's mask count - and the presets

@@ -11,6 +11,9 @@ was added.
 | **Shade** | Floats on a leash near Hornet, fights with nail and soul | Yes |
 | **Knight** | Walks, jumps and pogos — Hollow Knight's own hero | No |
 
+The Shade has no row of its own: it is represented by its skin list, so picking any skin selects
+the Shade. That is also how you leave the Knight.
+
 The choice is saved per companion slot as `companionCharacters` in `config.json`, so when more
 than one companion can be spawned they need not be the same character. Switching character
 respawns the companion where it stood, because the two draw through different renderers.
@@ -38,8 +41,15 @@ carried as flags nothing reads.
 Jump is its own binding under [[Controls and Bindings]] — the Shade never needed one, so it is
 bound to keys nothing else uses.
 
-The Knight's art loads from an asset bundle shipped in `Assets/Knight/`. If that folder is missing
-the companion falls back to the Shade and says so in the log, rather than spawning invisible.
+**Shade AI is unavailable while the Knight is equipped**, and the row on the Shade AI screen reads
+`Unavailable` rather than On/Off. The AI drives a companion by synthesising the inputs a second
+player would give, which works for the Shade because it flies to anywhere in a straight line; a
+walking body needs jump planning the brain does not have. Your setting is kept rather than cleared,
+so it comes back when the Shade does.
+
+The Knight's art loads from an asset bundle shipped in `Assets/Knight/`, alongside the menu preview
+still. If that folder is missing the companion falls back to the Shade and says so in the log,
+rather than spawning invisible.
 
 > The Knight, its animations and the ten charms that came with it are used with the permission of
 > the author of the Knight in Silksong mod.
