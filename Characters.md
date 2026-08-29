@@ -61,11 +61,21 @@ Two things work together, because Silksong's camera cannot be split (see [[Roadm
 
 **The camera leans toward the midpoint** between Hornet and whichever companion is out, so the pair
 stay framed as they separate. It applies to the Shade too, which being leashed closer simply asks
-for a smaller lean. It biases the camera's follow *target* rather than the camera itself, which means
-scene bounds, the game's damping and its look-up/look-down offsets all still apply — and it stands
-aside entirely inside a camera lock area, where the framing is one the game chose deliberately. It
-never leans so far that Hornet leaves the shot. **Co-op Camera** in the Shade settings turns it off
-for anyone who would rather the camera stayed on Hornet exactly as it always has.
+for a smaller lean. It writes the delta the camera's destination is built from, so the game's own
+damping, look offsets and scene bounds all still apply, and it never leans so far that either
+character leaves the shot.
+
+Inside a camera lock area the lean is clamped to the locked region rather than skipped. Lock areas
+cover ordinary rooms and not just set pieces, so standing aside in one switched the feature off
+almost everywhere — clamping keeps the framing legal while still helping.
+
+**The view also widens** once the two no longer fit, by up to a quarter (`companionCameraMaxZoom`).
+It does this by raising the camera's field of view, which the darkness pass copies onto its own
+camera every frame — so the cutout that keeps characters visible in a dark room widens with the
+shot rather than lagging behind it. Zoom helps most vertically, where the frame is shortest.
+
+**Co-op Camera** in the Shade settings turns both off for anyone who would rather the camera stayed
+on Hornet exactly as it always has.
 
 **The Knight cannot leave the screen.** Whatever the camera is doing, the Knight is held inside the
 view, stopping just inside the edge rather than half off it. This is the backstop the lean cannot

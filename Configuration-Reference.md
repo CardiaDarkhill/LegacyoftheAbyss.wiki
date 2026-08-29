@@ -106,6 +106,7 @@ HP threshold classified ordinary late-game enemies as bosses and emptied the met
 | `knightCameraLeashEnabled` | `true` | Hold the Knight inside the camera's view so the second player can always see it. See [[Roadmap]] for why this is not a split screen. |
 | `knightCameraLeashMargin` | `1.5` | World units held back from the screen edge by the leash above. |
 | `companionCameraBiasEnabled` | `true` | Lean the camera toward the midpoint between Hornet and whichever companion is out — the Shade as well as the Knight. Toggled in-game by **Co-op Camera** on the Shade settings screen. |
+| `companionCameraMaxZoom` | `0.25` | How far the view may widen once the pair no longer fit, as a share of the normal shot. `0` leaves only the lean. |
 | `knightLightRadiusMultiplier` | `2` | Multiplies `shadeLightRadiusScale` while a companion wears the Knight. |
 | `knightLightIntensityMultiplier` | `1.5` | Multiplies `shadeLightIntensity` while a companion wears the Knight. |
 | `shadeLightEnabled` | `true` | Gives the Shade a copy of Hornet's light, so it lights dark rooms and stays visible away from her. |
