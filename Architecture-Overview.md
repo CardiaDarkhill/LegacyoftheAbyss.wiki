@@ -100,6 +100,17 @@ Everything persistent lives under `Shade/`:
 > `OwnCharms`), and anything that broadcasts must walk `ShadeController.ActiveInstances`. Reading
 > the primary where you meant "each" is silent and looks exactly like the feature not working.
 
+## The camera is perspective
+
+Silksong looks like a 2D orthographic game and is not one: the main camera is **perspective**.
+`DarknessCameraEffect` copies its `fieldOfView`, `CameraController` converts through
+`WorldToViewportPoint(p).z`, and tk2d ships `CalculateScaleForPerspectiveCamera`.
+
+So `orthographicSize` means nothing here, and `if (!camera.orthographic) return;` reads as a
+harmless guard while disabling everything behind it on every frame. That shipped twice at once.
+Use `LegacyHelper.TryGetCameraViewBounds`, which projects the viewport corners at the depth of the
+point you care about and is correct under either projection.
+
 ## Characters
 
 A companion is a Shade or a Knight, chosen per slot. The two share one `ShadeController` — so

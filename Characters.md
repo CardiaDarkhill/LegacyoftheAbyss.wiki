@@ -59,8 +59,9 @@ along with the art so the hurtbox keeps matching what you can see.
 
 Two things work together, because Silksong's camera cannot be split (see [[Roadmap]]).
 
-**The camera leans toward the midpoint** between Hornet and the Knight, so the pair stay framed as
-they separate. It biases the camera's follow *target* rather than the camera itself, which means
+**The camera leans toward the midpoint** between Hornet and whichever companion is out, so the pair
+stay framed as they separate. It applies to the Shade too, which being leashed closer simply asks
+for a smaller lean. It biases the camera's follow *target* rather than the camera itself, which means
 scene bounds, the game's damping and its look-up/look-down offsets all still apply — and it stands
 aside entirely inside a camera lock area, where the framing is one the game chose deliberately. It
 never leans so far that Hornet leaves the shot. **Co-op Camera** in the Shade settings turns it off
