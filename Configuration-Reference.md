@@ -102,6 +102,7 @@ HP threshold classified ordinary late-game enemies as bosses and emptied the met
 | `shadeSortingLayer` | `"Player"` | Sorting layer the Shade's sprite draws on. Blank falls back to whatever layer Hornet's own renderer uses. |
 | `shadeSortingOrderOffset` | `1` | Draw order within that layer. When the Shade shares Hornet's layer this is an offset from her order (`1` = just in front of her); on any other layer it is absolute. |
 | `shadeUseHornetMaterial` | `true` | Draws the Shade with a copy of Hornet's own sprite material, so scene darkness, tinting and appearance regions treat it as a character rather than an unlit overlay. |
+| `knightScale` | `0.57` | How tall the Knight stands, as a multiple of its bundled rig's own scale. About half Hornet's height, which is the proportion the two have in the games. Shrinks the companion's colliders with it, so the hurtbox matches the art. Read at startup. See [[Characters]]. |
 | `shadeLightEnabled` | `true` | Gives the Shade a copy of Hornet's light, so it lights dark rooms and stays visible away from her. |
 | `shadeLightIntensity` | `2.5` | Peak brightness multiplier, reached when the Shade is clear of Hornet's light. `1` matches her; above that saturates. |
 | `shadeLightRadiusScale` | `0.5` | Peak radius multiplier, reached at the edge of Hornet's light. `1` matches her radius. |

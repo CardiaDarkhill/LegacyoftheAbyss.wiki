@@ -51,6 +51,10 @@ player would give, which works for the Shade because it flies to anywhere in a s
 walking body needs jump planning the brain does not have. Your setting is kept rather than cleared,
 so it comes back when the Shade does.
 
+The Knight stands a little over half Hornet's height, matching their proportions in the games.
+`knightScale` in `config.json` tunes that without a rebuild, and shrinks the companion's colliders
+along with the art so the hurtbox keeps matching what you can see.
+
 The Knight lights dark rooms exactly as the Shade does — the light follows whichever renderer is
 drawing the companion, not the Shade's sprite specifically.
 
