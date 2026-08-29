@@ -170,6 +170,20 @@ classes, FSMs or assets exist in this game. This is a from-scratch boss build, n
 Prototype it standalone before wiring it into the actual cutscene.
 
 
+### Shade Lord boss fight — *Very hard*
+
+If we're going to the effort of fabricating a whole new boss fight from scratch just to include radiance,
+we may as well go the full distance and create our own fight from scratch. Many of the assets already exist
+in the first Hollow Knight game, and those that don't we could commission if we're going this far.
+We were already provided with music for use in this fight under the creative commons license: https://www.youtube.com/watch?v=163H6YikO3I
+
+The Shade Lord would be a completely new boss fight that relies on the mechanics unique to our mod, including:
+
+- Attacks with no platforms, where Hornet is in freefall where the only viable way to dodge an attack is pogo'ing off the shade.
+- Attacks that split the arena in two, teleporting a player to each side, forcing each player to complete a task to succeed in the mechanic.
+- Some mechanics requiring the use of Hornet specific mechanics (Like Clawline) while others require shade mechanics (Descending Dark/Shade Cloak)
+
+
 ---
 
 ## Working notes for whoever picks this up
