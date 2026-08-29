@@ -69,10 +69,17 @@ Inside a camera lock area the lean is clamped to the locked region rather than s
 cover ordinary rooms and not just set pieces, so standing aside in one switched the feature off
 almost everywhere — clamping keeps the framing legal while still helping.
 
-**The view also widens** once the two no longer fit, by up to a quarter (`companionCameraMaxZoom`).
-It does this by raising the camera's field of view, which the darkness pass copies onto its own
-camera every frame — so the cutout that keeps characters visible in a dark room widens with the
-shot rather than lagging behind it. Zoom helps most vertically, where the frame is shortest.
+The lean has a **dead zone**: while both are comfortably on screen it does nothing at all, so the
+camera sits exactly where the game would have put it — including hard against a level boundary.
+Past that it leans only as far as is needed to bring the companion in, and never more than a third
+of the frame off Hornet.
+
+**The view also widens** to cover whatever the lean could not, by up to a quarter
+(`companionCameraMaxZoom`). It scales the camera's projection rather than its field of view: tk2d
+assigns the projection matrix outright, which makes `fieldOfView` inert on this camera. The field
+of view is still written alongside, because the darkness pass copies it onto its own camera — that
+keeps the lit area the same size as the widened shot. Zoom helps most vertically, where the frame
+is shortest.
 
 **Co-op Camera** in the Shade settings turns both off for anyone who would rather the camera stayed
 on Hornet exactly as it always has.

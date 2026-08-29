@@ -111,6 +111,12 @@ harmless guard while disabling everything behind it on every frame. That shipped
 Use `LegacyHelper.TryGetCameraViewBounds`, which projects the viewport corners at the depth of the
 point you care about and is correct under either projection.
 
+**`fieldOfView` is also inert on that camera.** tk2d assigns `projectionMatrix` outright in
+`UpdateCameraMatrix`, and an explicit projection overrides the field of view — so writing it
+changes nothing you can see. Anything that needs to widen or narrow the shot has to scale the
+projection, late enough that tk2d has already written it (`Camera.onPreCull`), and re-base off
+whatever it last wrote so the scale replaces rather than compounds.
+
 ## Characters
 
 A companion is a Shade or a Knight, chosen per slot. The two share one `ShadeController` — so
