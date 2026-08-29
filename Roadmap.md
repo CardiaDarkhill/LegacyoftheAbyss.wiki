@@ -27,6 +27,12 @@ Some enemies do appear to still ignore the Shade while others attack it. This wi
 fine-tooth testing run over a full playthrough to work out what is ignoring it and fix those case
 by case.
 
+### Legacy of the Abyss options appear below the quit option
+
+In the pause when the Legacy of the Abyss options menu is simply appended to the end of the list, placing it below
+the quit option. This looks strange, quit should always be the final option, Legacy of the Abyss options should be
+moved up exactly 1 position to be just above the exit button.
+
 ---
 
 ## Planned features
