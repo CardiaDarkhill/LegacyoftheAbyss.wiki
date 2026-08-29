@@ -48,8 +48,13 @@ holding a movement direction, so it could never aim a slash with the stick. The 
 with the stick as it does in Hollow Knight, and spends the freed down-slash button on Jump. Its
 up-slash button does nothing.
 
-The Knight also takes out its own map on the quick map, and carries its Hollow Knight dash sound,
-Monarch Wings on the double jump, and Shade Cloak animation from the bundle.
+The Knight also takes out its own map on the quick map, and carries its Monarch Wings and Shade
+Cloak animations from the bundle.
+
+Its **sounds do not** come from the bundle: the Knight asset pack holds 468 animation clips and
+zero audio clips, so Hollow Knight's dash and wings sounds are not in it. The dash, wings and Shade
+Cloak play Silksong's own hero sounds instead, which also keeps them mixed with the rest of the
+game. Using HK1's audio would mean shipping it as loose files alongside the bundle.
 
 **Shade Cloak has a cooldown**, and the shadow wisps are its readout rather than a SOUL meter: they
 gather at full strength while it recharges and are pulled back into the body the moment it is

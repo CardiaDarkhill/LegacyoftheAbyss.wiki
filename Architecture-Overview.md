@@ -131,6 +131,12 @@ charms, damage, persistence and the HUD are common — and diverge in two places
 The Knight's abilities are gated on Hornet's progression through `KnightAbilityMap`, following the
 Knight in Silksong mod's own sync table. See [[Characters]].
 
+**The bundled rig arrives inert.** Its `tk2dSpriteAnimator` ships disabled — the prefab expects
+Hollow Knight's own `HeroController` to switch it on — so `Play` is accepted and simply never
+ticks, and the Knight holds one frame while looking otherwise correct. `KnightView.Build` enables
+it explicitly. The same prefab also carries `SetParticleScale` components holding a `Rigidbody2D`,
+which must be destroyed *before* the bodies they reference or they throw once per frame forever.
+
 ## UI
 
 - `HUD.*.cs` — the Shade's HUD, split into `Core`, `UI`, `Assets`, `Audio`, `Data`.
