@@ -151,7 +151,7 @@ everything that needs the scene lives on the driver side.
 | --- | --- |
 | `Shade/ShadeCompanion.cs` | One companion's own state: character, skin, health/soul, charms, body and controller |
 | `Shade/ShadeCompanionRegistry.cs` | Every companion, keyed by slot. `Primary` is slot 0, which always exists so `ShadeRuntime`'s static API has something to delegate to |
-| `Shade/ShadeCharacter.cs` | `ShadeCharacterId`, the render backends, and the character catalogue |
+| `Shade/ShadeCharacter.cs` | `ShadeCharacterId`, the character catalogue, and the two axes a character varies on: `ShadeRenderBackend` (how it is drawn) and `ShadeMoveset` (which movement step it runs). Kept separate — a character could mix them |
 | `Shade/ShadeCharacterManager.cs` | Reading and writing the per-slot character choice in `config.json` |
 | `Shade/ShadeCharmSummons.cs` | Spawning and dismissal for the summoning charms, keyed per controller |
 | `LegacyHelper.ShadeCharmMinion.cs` | The minion itself — orbit, chase and contact damage |

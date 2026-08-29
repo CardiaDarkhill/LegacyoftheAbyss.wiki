@@ -14,6 +14,10 @@ was added.
 The Shade has no row of its own: it is represented by its skin list, so picking any skin selects
 the Shade. That is also how you leave the Knight.
 
+Focusing a row previews it: the character's name, the movement rules it plays by ("Shade Moveset"
+or "Knight Moveset"), and whether it is equipped. The Knight's preview is a frame of its own idle
+animation, read from the bundle the first time that row is focused.
+
 The choice is saved per companion slot as `companionCharacters` in `config.json`, so when more
 than one companion can be spawned they need not be the same character. Switching character
 respawns the companion where it stood, because the two draw through different renderers.
@@ -47,9 +51,12 @@ player would give, which works for the Shade because it flies to anywhere in a s
 walking body needs jump planning the brain does not have. Your setting is kept rather than cleared,
 so it comes back when the Shade does.
 
-The Knight's art loads from an asset bundle shipped in `Assets/Knight/`, alongside the menu preview
-still. If that folder is missing the companion falls back to the Shade and says so in the log,
-rather than spawning invisible.
+The Knight lights dark rooms exactly as the Shade does — the light follows whichever renderer is
+drawing the companion, not the Shade's sprite specifically.
+
+The Knight's art loads from an asset bundle shipped in `Assets/Knight/`, alongside a fallback still
+used only when the bundle is missing. If that folder is absent the companion falls back to the
+Shade and says so in the log, rather than spawning invisible.
 
 > The Knight, its animations and the ten charms that came with it are used with the permission of
 > the author of the Knight in Silksong mod.
