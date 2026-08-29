@@ -105,6 +105,7 @@ HP threshold classified ordinary late-game enemies as bosses and emptied the met
 | `knightScale` | `0.57` | How tall the Knight stands, as a multiple of its bundled rig's own scale. About half Hornet's height, which is the proportion the two have in the games. Shrinks the companion's colliders with it, so the hurtbox matches the art. Read at startup. See [[Characters]]. |
 | `knightCameraLeashEnabled` | `true` | Hold the Knight inside the camera's view so the second player can always see it. See [[Roadmap]] for why this is not a split screen. |
 | `knightCameraLeashMargin` | `1.5` | World units held back from the screen edge by the leash above. |
+| `knightCameraBiasEnabled` | `true` | Lean the camera toward the midpoint between Hornet and the Knight. Toggled in-game by **Co-op Camera** on the Shade settings screen. |
 | `knightLightRadiusMultiplier` | `2` | Multiplies `shadeLightRadiusScale` while a companion wears the Knight. |
 | `knightLightIntensityMultiplier` | `1.5` | Multiplies `shadeLightIntensity` while a companion wears the Knight. |
 | `shadeLightEnabled` | `true` | Gives the Shade a copy of Hornet's light, so it lights dark rooms and stays visible away from her. |

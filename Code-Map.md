@@ -155,6 +155,7 @@ everything that needs the scene lives on the driver side.
 | `Shade/ShadeCharacterManager.cs` | Reading and writing the per-slot character choice in `config.json` |
 | `Shade/ShadeCharmSummons.cs` | Spawning and dismissal for the summoning charms, keyed per controller |
 | `LegacyHelper.ShadeCharmMinion.cs` | The minion itself — orbit, chase and contact damage |
+| `LegacyHelper.CompanionCamera.cs` | The co-op camera lean. Postfixes `CameraTarget.Update` to shift the point the camera damps toward, so every rule `CameraController` applies keeps applying; stands aside in lock areas |
 
 > `ShadeRuntime` is a facade over the **primary** companion, not a singleton store any more.
 > Anything that broadcasts — a setting change, an enemy choosing a target, a heal — must walk

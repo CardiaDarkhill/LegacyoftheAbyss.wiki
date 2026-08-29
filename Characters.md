@@ -55,11 +55,24 @@ The Knight stands a little over half Hornet's height, matching their proportions
 `knightScale` in `config.json` tunes that without a rebuild, and shrinks the companion's colliders
 along with the art so the hurtbox keeps matching what you can see.
 
-**The Knight cannot leave the screen.** It is held inside the camera's view so the second player can
-always see what they are doing, stopping just inside the edge rather than half off it.
-`knightCameraLeashEnabled` turns that off and `knightCameraLeashMargin` sets how far back it stops.
-Scene transitions are unaffected and remain Hornet's alone — wherever the Knight is standing, her
-leaving a room takes them both.
+### Keeping both players on screen
+
+Two things work together, because Silksong's camera cannot be split (see [[Roadmap]]).
+
+**The camera leans toward the midpoint** between Hornet and the Knight, so the pair stay framed as
+they separate. It biases the camera's follow *target* rather than the camera itself, which means
+scene bounds, the game's damping and its look-up/look-down offsets all still apply — and it stands
+aside entirely inside a camera lock area, where the framing is one the game chose deliberately. It
+never leans so far that Hornet leaves the shot. **Co-op Camera** in the Shade settings turns it off
+for anyone who would rather the camera stayed on Hornet exactly as it always has.
+
+**The Knight cannot leave the screen.** Whatever the camera is doing, the Knight is held inside the
+view, stopping just inside the edge rather than half off it. This is the backstop the lean cannot
+cover — once Hornet is at the frame's limit, something has to give. `knightCameraLeashEnabled` turns
+it off and `knightCameraLeashMargin` sets how far back it stops.
+
+Scene transitions are unaffected by both and remain Hornet's alone — wherever the Knight is
+standing, her leaving a room takes them both.
 
 The Knight lights dark rooms as the Shade does, and brighter: `knightLightRadiusMultiplier` (2x) and
 `knightLightIntensityMultiplier` (1.5x) scale the peaks, with the usual fade toward Hornet still

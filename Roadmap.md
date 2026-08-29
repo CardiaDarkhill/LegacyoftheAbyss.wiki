@@ -136,9 +136,12 @@ Silksong's camera will not support it as it stands. Four things would each have 
 - **`CameraController` is not clonable.** It owns fades, lock areas and scene-bounds clamping, and
   drives scene logic; a second view needs its clamping without its behaviour.
 
-The Knight is held inside the camera's view instead (see [[Characters]]), which is the cheap half of
-the same goal. Anyone revisiting this should start by deciding whether to replace `tk2dCamera`'s
-projection maths for both views, because nothing else is worth attempting until that is settled.
+Two cheaper things stand in for it (see [[Characters]]): the camera leans toward the midpoint of the
+two players, and the Knight is confined to the view as a backstop. Between them the split is only
+missed when the pair are further apart than one screen can hold.
+
+Anyone revisiting this should start by deciding whether to replace `tk2dCamera`'s projection maths
+for both views, because nothing else is worth attempting until that is settled.
 
 ### AI for the Knight — *out of scope for now*
 
