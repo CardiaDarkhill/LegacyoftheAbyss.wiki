@@ -42,8 +42,18 @@ Knight in Silksong also syncs Crystal Heart, nail arts and the Dream Nail. None 
 implemented for a companion here, so they are deliberately absent from the mapping rather than
 carried as flags nothing reads.
 
-Jump is its own binding under [[Controls and Bindings]] — the Shade never needed one, so it is
-bound to keys nothing else uses.
+**The two characters do not share a control scheme**, and [[Controls and Bindings]] shows whichever
+one is equipped. The Shade needs a button per slash direction because it flies — it is always
+holding a movement direction, so it could never aim a slash with the stick. The Knight walks, aims
+with the stick as it does in Hollow Knight, and spends the freed down-slash button on Jump. Its
+up-slash button does nothing.
+
+The Knight also takes out its own map on the quick map, and carries its Hollow Knight dash sound,
+Monarch Wings on the double jump, and Shade Cloak animation from the bundle.
+
+**Shade Cloak has a cooldown**, and the shadow wisps are its readout rather than a SOUL meter: they
+gather at full strength while it recharges and are pulled back into the body the moment it is
+ready. The Shade adopts the same tell once it reaches Shade Cloak, so the two read alike.
 
 **Shade AI is unavailable while the Knight is equipped**, and the row on the Shade AI screen reads
 `Unavailable` rather than On/Off. The AI drives a companion by synthesising the inputs a second
