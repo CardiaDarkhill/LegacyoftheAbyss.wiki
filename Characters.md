@@ -55,8 +55,15 @@ The Knight stands a little over half Hornet's height, matching their proportions
 `knightScale` in `config.json` tunes that without a rebuild, and shrinks the companion's colliders
 along with the art so the hurtbox keeps matching what you can see.
 
-The Knight lights dark rooms exactly as the Shade does — the light follows whichever renderer is
-drawing the companion, not the Shade's sprite specifically.
+**The Knight cannot leave the screen.** It is held inside the camera's view so the second player can
+always see what they are doing, stopping just inside the edge rather than half off it.
+`knightCameraLeashEnabled` turns that off and `knightCameraLeashMargin` sets how far back it stops.
+Scene transitions are unaffected and remain Hornet's alone — wherever the Knight is standing, her
+leaving a room takes them both.
+
+The Knight lights dark rooms as the Shade does, and brighter: `knightLightRadiusMultiplier` (2x) and
+`knightLightIntensityMultiplier` (1.5x) scale the peaks, with the usual fade toward Hornet still
+applied on top so its light still yields where hers reaches.
 
 The Knight's art loads from an asset bundle shipped in `Assets/Knight/`, alongside a fallback still
 used only when the bundle is missing. If that folder is absent the companion falls back to the

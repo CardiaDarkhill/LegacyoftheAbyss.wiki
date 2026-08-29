@@ -117,6 +117,29 @@ What is left is actually spawning them:
 > *primary's*. Reading either where you meant "each companion" is silent — see
 > [[Architecture Overview]].
 
+### Split screen for the second player — *blocked on the camera stack*
+
+Wanted: when Hornet and the Knight separate, split into two viewports — portrait side by side when
+they are apart horizontally, landscape stacked when vertically, holding whichever orientation was
+chosen until both fit one screen again.
+
+Silksong's camera will not support it as it stands. Four things would each have to be solved:
+
+- **`tk2dCamera` has no viewport.** It writes `projectionMatrix` directly in `UpdateCameraMatrix`,
+  derived from full-screen pixel dimensions. Setting `Camera.rect` is overwritten every frame, and
+  a half-width viewport would misscale every tk2d sprite in the game.
+- **The darkness pass is global.** `DarknessCameraEffect` publishes `_DarknessCutout` and a view
+  matrix through `Shader.SetGlobal*`, into a render texture sized to `mainCamera.pixelWidth`. Two
+  views need two of those, correctly ordered against each camera's render.
+- **Post-processing is per camera.** `BloomOptimized`, `ColorCorrectionCurves` and
+  `BrightnessEffect` all live on the main camera and would have to be cloned.
+- **`CameraController` is not clonable.** It owns fades, lock areas and scene-bounds clamping, and
+  drives scene logic; a second view needs its clamping without its behaviour.
+
+The Knight is held inside the camera's view instead (see [[Characters]]), which is the cheap half of
+the same goal. Anyone revisiting this should start by deciding whether to replace `tk2dCamera`'s
+projection maths for both views, because nothing else is worth attempting until that is settled.
+
 ### AI for the Knight — *out of scope for now*
 
 The AI drives a companion by synthesising input, which works because the Shade flies. The Knight
