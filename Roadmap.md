@@ -59,6 +59,20 @@ What remains is the part that needs level data the mod does not have:
   level data as the point above, which is why the two are one item rather than two.
 
 
+### Shade Soul Vessels — (Easy-medium?)
+
+Currently there's no way to gain Soul Vessels like those from the first Hollow Knight game.
+These allow the Shade/Knights maximum soul to scale beyond the normal maximum of 100.
+We should implement a system that allows the Shade/Knight to gain an extra soul vessel for each 2 increased to Hornets silk meter.
+
+
+### Knight sitting animation — (Easy)
+
+When Hornet sits at a bench currently the Knight just... does nothing.
+The Knight should walk to the bench (For a couple of seconds, if the pathing fails after a couple of seconds just teleport) and sit
+beside Hornet on the bench. There's enough space for the Knight to sit either side of her, and the existing Knight sit animation
+should be in the prefabs we already have.
+
 
 ## Out of project scope
 
@@ -69,31 +83,12 @@ Whilst some of these may be revisited some day (Thus their remaining presence on
 is that these features will not be developed.
 
 
-### Optional gravity — *Easy–Medium*
-
-The Shade's `Rigidbody2D` already runs with `gravityScale = 0f` and fully custom float/knockback
-code (in `LegacyHelper.ShadeController.Movement.cs`). Making gravity optional is close to flipping
-`gravityScale` based on a config bool and adding a grounded/fall state to the existing movement
-state machine — not building physics from scratch. The Shade's movement logic would need updating
-to match the Knight's movement mechanics from the first Hollow Knight game.
-
 ### Shade fury attack, a 4th spell — *Moderate*
 
 The spell system in `LegacyHelper.ShadeController.Spells.cs` already has a working pattern for
 gated, soul-cost, milestone-unlocked abilities. Adding a fourth spell is mostly new sprite frames,
 new attack logic modelled on the existing VFX pipeline (`PlayShriekFx`, `PlayDescendAura`, etc.), a
 new unlock milestone, and settings/HUD wiring.
-
-### Dynamic camera option — *Moderate–hard*
-
-A config-gated camera-target blend (midpoint of Hornet and Shade positions) sitting alongside the
-base game's existing camera-follow target. Should stay off by default outside boss and gauntlet
-scenes per the original ask, and needs an explicit fallback to Hornet-only framing whenever a
-boss/gauntlet flag is active.
-
-Depends on how the Shade-follows-Hornet binding lands — including the Shade docking at Hornet's
-side during locked-control states — since that is the same binding this option would need to
-loosen.
 
 ### Multiple Shades, up to three — *Medium; the groundwork has landed*
 
