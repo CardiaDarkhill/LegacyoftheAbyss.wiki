@@ -103,7 +103,9 @@ glyph resolved at build time showed keyboard key caps to a controller player for
 ## HUD
 
 `HUD.Core.cs` (lifecycle and update), `HUD.UI.cs` (layout and drawing), `HUD.Assets.cs`,
-`HUD.Audio.cs`, `HUD.Data.cs`.
+`HUD.Audio.cs`, `HUD.Data.cs`, `HUD.Tuning.cs` (the live layout knobs, re-applied every frame),
+`HUD.Buffs.cs` (the companion's buff bar — a row of status icons fed from a list, so adding one is
+an entry in what `PushBuffsToHud` gathers rather than a change to the HUD).
 
 ## Standalone
 
@@ -143,6 +145,7 @@ everything that needs the scene lives on the driver side.
 | --- | --- |
 | `KnightAssets.cs` | Loading the Knight asset bundle, and the shader repair without which every bundled material draws magenta. Lazy: the bundle is only read when a companion actually wears the Knight |
 | `KnightView.cs` | The bundled rig instantiated under a companion body, stripped of everything that would try to *be* a hero, and played by clip name |
+| `KnightEffects.cs` | Borrowing a single bundled prefab as art — stripped, woken and sorted. The one place that should instantiate one; see [[Shade Charms]] for why |
 | `KnightAbilities.cs` | `HornetProgressSnapshot` in, `KnightAbilities` out — the Hornet→Knight unlock table. **No Unity object access**, covered by `Tests/KnightAbilityMapTests.cs` |
 
 ## Companions — the multi-shade model
@@ -154,7 +157,8 @@ everything that needs the scene lives on the driver side.
 | `Shade/ShadeCharacter.cs` | `ShadeCharacterId`, the character catalogue, and the two axes a character varies on: `ShadeRenderBackend` (how it is drawn) and `ShadeMoveset` (which movement step it runs). Kept separate — a character could mix them |
 | `Shade/ShadeCharacterManager.cs` | Reading and writing the per-slot character choice in `config.json` |
 | `Shade/ShadeCharmSummons.cs` | Spawning and dismissal for the summoning charms, keyed per controller |
-| `LegacyHelper.ShadeCharmMinion.cs` | The minion itself — orbit, chase and contact damage |
+| `LegacyHelper.ShadeCharmMinion.cs` | The minion itself — orbit, chase and contact damage, and the ground walk the weaverlings use |
+| `LegacyHelper.ShadeCharmGrimmchild.cs` | Grimmchild, which flies at its bearer's shoulder and shoots rather than orbiting |
 | `LegacyHelper.CompanionCamera.cs` | The co-op camera lean. Postfixes `CameraTarget.Update` to shift the point the camera damps toward, so every rule `CameraController` applies keeps applying; stands aside in lock areas |
 
 > `ShadeRuntime` is a facade over the **primary** companion, not a singleton store any more.

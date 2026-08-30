@@ -62,6 +62,21 @@ Forty-two charms, all drawn from the first game.
 The last ten were brought across from the Knight in Silksong mod, with its author's permission.
 Five are sold by the Bonebottom shopkeeper and five by Grindle, rather than resting in the world.
 
+## Breaking and mending
+
+Two charms wear out in use, and both mend at a bench.
+
+**The fragile charms** — Fragile Heart, Fragile Greed and Fragile Strength — break when the
+companion dies, and announce it. Unlike the first game they stay in the loadout when they break,
+keeping their notches and doing nothing, and mending them at a bench restores them in place. This
+is deliberate: mending happens at a bench, which is also the only place the loadout can be edited,
+so unequipping a broken charm only meant rebuilding the set you already had.
+
+**Baldur Shell** takes four blows during a focus and then stops working until a bench. A blow it
+absorbs still lands and still breaks the channel — only the damage is prevented. It breaks quietly,
+with no notification, so the shell's remaining blows are shown on the companion's buff bar under
+the mask row instead; see [[Configuration Reference]] for placing it.
+
 ## Overcharming
 
 Equipping past your notch capacity works the same way it does in the first game — the attempt
@@ -108,10 +123,19 @@ Charm effects are declared once, in `Shade/ShadeCharmInventory.Definitions.cs`, 
 - **hooks** — callbacks for charms whose behaviour is conditional (Fury of the Fallen sets a
   conditional nail-damage multiplier as health changes, for instance).
 
-The summoning charms — Weaversong, Glowing Womb, Grimmchild and Dreamshield — go through
-`Shade/ShadeCharmSummons.cs`, which keys its minions per controller so two companions wearing the
-same charm each keep their own. Defender's Crest, Thorns of Agony and Spore Shroom share
-`SpawnCharmDamageBurst`, differing only in radius, damage and trigger.
+The summoning charms go through `Shade/ShadeCharmSummons.cs`, which keys what it spawns per
+controller so two companions wearing the same charm each keep their own. Weaversong, Glowing Womb
+and Dreamshield share `LegacyHelper.ShadeCharmMinion.cs` — orbit, chase and contact damage, with
+flags for the differences. Grimmchild has its own file, `LegacyHelper.ShadeCharmGrimmchild.cs`,
+because it flies, aims and shoots rather than orbiting. Defender's Crest, Thorns of Agony and Spore
+Shroom share `SpawnCharmDamageBurst`, differing only in radius, damage and trigger.
+
+Charm art is borrowed from the Knight asset bundle through `Shade/Knight/KnightEffects.cs`, which
+is the only place that should be instantiating a bundled prefab: it strips what would act rather
+than draw, and switches the art back on — bundled effect objects ship with their renderers *and*
+their animators disabled, so one spawned by hand parents and positions perfectly and draws nothing.
+`Tools/BundleInspect.py` answers what is actually in a prefab before its name is written into code;
+several of them are not what they sound like.
 
 Adding a modifier means extending these classes rather than special-casing it at the point of
 use, so stat calculations stay consistent. `Tests/ShadeCharmInventoryTests.cs`,

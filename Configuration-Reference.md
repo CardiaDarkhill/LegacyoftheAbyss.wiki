@@ -149,6 +149,17 @@ bring the light up sooner.
 If the Shade produces no light at all, check the log for `Hornet's hero light could not be
 resolved`, which means the copy was never made.
 
+### The Shade's charm grid
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| `shadeCharmGridScale` | `1.0` | Multiplier on the charm grid in the Shade's Charms pane, applied after it has been fitted to its column. Clamped to `0.25`–`2`. |
+
+`1` is as large as the grid can be without running into the notch row above it or the charm
+description beside it — the pane fits it to the space left over, and that fit is what stops it
+overlapping. Values above `1` are a deliberate request for something larger, so the overlap
+correction stands down and the grid may start covering the description. Reread with **Ctrl+F5**.
+
 ## Notifications
 
 | Field | Default | What it does |
@@ -197,6 +208,22 @@ worth touching to retune it.
 | `hudMaskSpacing` | `6` | Gap between masks, in reference pixels. |
 | `hudMaskRowOffsetX` | `-120` | Where the mask row starts, relative to the orb. |
 | `hudMaskRowOffsetY` | `12` | |
+
+### The buff bar
+
+A row of status icons under the mask row, showing what the companion's charms are currently doing —
+at present Baldur Shell's remaining blows, drawn from Hollow Knight's own five shell states. The bar
+sizes itself to whatever there is to show and is hidden when there is nothing, so these only matter
+once a charm is putting something in it.
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| `hudBuffBarEnabled` | `true` | Draw the bar at all. |
+| `hudBuffBarOffsetX` | `-150` | Where the row starts, relative to the orb. It runs leftward, as the mask row does, so the icons line up under the masks. |
+| `hudBuffBarOffsetY` | `-14` | Height relative to the orb's centre. Negative is below it. |
+| `hudBuffIconSize` | `34` | Icon box, in reference pixels. |
+| `hudBuffIconScale` | `1.0` | Multiplier on that, for retuning without disturbing the spacing maths. |
+| `hudBuffIconSpacing` | `6` | Gap between icons, in reference pixels. |
 
 **Ctrl+F5** rereads `config.json` wholesale, not only these — it is the general reload.
 
