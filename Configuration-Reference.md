@@ -170,6 +170,36 @@ resolved`, which means the copy was never made.
 These have a pause-menu screen (**Logging**). Logs are written under the mod's `Assets/logs/`
 folder — see [[Asset and Data Paths]].
 
+## HUD layout
+
+**No pause-menu screen.** Applied every frame, so a change takes effect the moment the file is
+reread — press **Ctrl+F5** in game rather than restarting.
+
+The Shade's HUD borrows Hollow Knight's own art out of the Knight asset bundle, and where a
+borrowed piece belongs on screen cannot be worked out from its dimensions. These exist so it can be
+positioned against the running game instead. The defaults are the shipped layout; they are only
+worth touching to retune it.
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| `hudFrameEnabled` | `true` | Draw Hollow Knight's HUD plate behind the soul orb. The plate carries the orb's dark socket, so turning it off restores a plain disc in its place. |
+| `hudFrameRotation` | `90` | Degrees. The plate is stored turned in its atlas and has to be turned back. |
+| `hudFrameMirror` | `false` | Flip the plate horizontally. Off, because the rotation above already points its horn the way this HUD needs — mirroring as well puts it back to Hollow Knight's own orientation. |
+| `hudFrameScale` | `1.0` | Multiplier on the plate. |
+| `hudFrameOffsetX` | `-26` | Nudge, in reference pixels, before UI scaling. |
+| `hudFrameOffsetY` | `0` | |
+| `hudFrameSocketX` | `0.704` | Where the orb sits inside the plate, as a fraction of its drawn width. The plate is placed by this rather than by its middle, because the socket is off-centre in it. |
+| `hudFrameSocketY` | `0.568` | The same vertically, measured downward. |
+| `hudOrbScale` | `1.0` | Multiplier on the soul orb. `1` matches the plate's socket exactly. |
+| `hudOrbOffsetX` | `120` | Nudge, in reference pixels. |
+| `hudOrbOffsetY` | `0` | |
+| `hudMaskScale` | `1.0` | Multiplier on the health masks. |
+| `hudMaskSpacing` | `6` | Gap between masks, in reference pixels. |
+| `hudMaskRowOffsetX` | `-120` | Where the mask row starts, relative to the orb. |
+| `hudMaskRowOffsetY` | `12` | |
+
+**Ctrl+F5** rereads `config.json` wholesale, not only these — it is the general reload.
+
 ## Debug
 
 | Field | Default | What it does |
@@ -177,6 +207,19 @@ folder — see [[Asset and Data Paths]].
 | `debugKeysEnabled` | `false` | Enables the developer HP/SOUL cheat keys polled by `SimpleHUD.Update`. Off by default so shipped builds neither poll six keys every frame nor expose the cheats. |
 
 The bindings themselves live under `shadeInput` — see [[Controls and Bindings]].
+
+### Developer keys
+
+Fixed keys, not rebindable. The HP/SOUL cheats among them need `debugKeysEnabled`; the rest are
+always live.
+
+| Key | What it does |
+| --- | --- |
+| `F8` | File a bug report. Rebindable via `bugReportHotkey`. |
+| `F1` | Toggle damage logging, which now records what the companion *deals* as well as what hits it. |
+| `Ctrl` + `` ` `` | Unlock every Shade charm for the session; press again to restore the real state. Keeps the slot's own notch capacity, so it grants the charms but not the notches to wear them. |
+| `Shift` + `` ` `` | Log Hornet's scene and position. |
+| `Ctrl` + `F5` | Reread `config.json`, for the live [[Configuration Reference#hud-layout\|HUD layout]] values. |
 
 ## Bug reporting
 

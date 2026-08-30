@@ -72,14 +72,6 @@ These allow the Shade/Knights maximum soul to scale beyond the normal maximum of
 We should implement a system that allows the Shade/Knight to gain an extra soul vessel for every 2 increases to Hornets Silk maximum.
 
 
-### Knight sitting animation — (Easy)
-
-When Hornet sits at a bench currently the Knight just... does nothing.
-The Knight should walk to the bench (For a couple of seconds, if the pathing fails after a couple of seconds just teleport) and sit
-beside Hornet on the bench. There's enough space for the Knight to sit either side of her, and the existing Knight sit animation
-should be in the prefabs we already have.
-
-
 ### New Save File Options — (???)
 
 Currently when starting a new game we don't really do anything at all for the user.
