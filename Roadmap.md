@@ -65,11 +65,11 @@ What remains is the part that needs level data the mod does not have:
   level data as the point above, which is why the two are one item rather than two.
 
 
-### Shade Soul Vessels — (Easy-medium?)
+### Soul Vessels — (Easy-medium?)
 
 Currently there's no way to gain Soul Vessels like those from the first Hollow Knight game.
 These allow the Shade/Knights maximum soul to scale beyond the normal maximum of 100.
-We should implement a system that allows the Shade/Knight to gain an extra soul vessel for each 2 increased to Hornets silk meter.
+We should implement a system that allows the Shade/Knight to gain an extra soul vessel for every 2 increases to Hornets Silk maximum.
 
 
 ### Knight sitting animation — (Easy)
