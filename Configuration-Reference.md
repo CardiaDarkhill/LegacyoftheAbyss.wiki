@@ -83,7 +83,7 @@ stored to say which is selected: the menu reads the values back and shows the pr
 | **Easy** | The shipped defaults. Vanilla Silksong with the Shade helping and nothing weakened to pay for it. |
 | **Normal** | All four damage multipliers to `0.8`; `bindHornetHeal` `2` and `bindShadeHeal` `1`. Aims to keep the vanilla difficulty curve with a second fighter on the field. |
 | **Hard** | Normal, plus needle and nail to `0.6`, `focusHornetHeal` `0` and `shadeMaskFraction` `0.4`. Asks for sharper combat than vanilla. This is what used to be called Abyss — a run already at these values keeps them and simply reads by the new name. |
-| **Abyss** | Deliberately unfair. Needle and nail to `0.5`, silk skills and spells to `0.6`, `bindHornetHeal` `1`, `bindShadeHeal` `0`, both Focus heals `0`, and `shadeMaskFraction` at its floor of **Always 1**. A challenge to be beaten rather than a difficulty to be played at. |
+| **Abyss** | Deliberately unfair. Needle and nail to `0.5`, silk skills and spells to `0.6`, `bindHornetHeal` `1`, and `shadeMaskFraction` at its floor of **Always 1**. What it does *not* take away is the companion's ability to keep playing: `bindShadeHeal` stays `1` so Hornet can still revive it, both Focus heals stay `1`, and `shadeFocusAtFullMasks` is **on** so it can act as Hornet's healer. On one mask at half damage the difficulty is already there; a preset that benches the second player for the evening is not a difficulty setting. |
 
 `shadeMaskFraction`'s lowest step means "one mask, whatever Hornet has" rather than a literal tenth,
 because 10% of Hornet is one mask for most of a run and stops being one exactly when the run is
@@ -138,6 +138,7 @@ HP threshold classified ordinary late-game enemies as bosses and emptied the met
 | `companionCameraBiasEnabled` | `true` | Lean the camera toward the midpoint between Hornet and whichever companion is out — the Shade as well as the Knight. Toggled in-game by **Co-op Camera** on the Shade settings screen. |
 | `companionCameraMaxZoom` | `0.25` | How far the view may widen once the pair no longer fit, as a share of the normal shot. `0` leaves only the lean. |
 | `knightLightRadiusMultiplier` | `2` | Multiplies `shadeLightRadiusScale` while a companion wears the Knight. |
+| `knightStepHeight` | `0.35` | How high a lip the Knight steps over rather than stopping at, as a share of its own height. Hornet is moved by Unity's physics, which rides her over small irregularities on its own; the Knight is moved by a swept cast, which stops at anything it touches — including seams between terrain colliders and ground a couple of centimetres uneven. `0` switches stepping off. |
 | `knightLightIntensityMultiplier` | `1.5` | Multiplies `shadeLightIntensity` while a companion wears the Knight. |
 | `shadeLightEnabled` | `true` | Gives the Shade a copy of Hornet's light, so it lights dark rooms and stays visible away from her. |
 | `shadeLightIntensity` | `2.5` | Peak brightness multiplier, reached when the Shade is clear of Hornet's light. `1` matches her; above that saturates. |

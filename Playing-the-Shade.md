@@ -77,7 +77,7 @@ follows; nudge any of them afterwards and the preset reads **Custom**.
 | **Easy** | Silksong as it ships, with the Shade helping. Nothing is weakened to pay for it, so fights resolve faster than they were built to. |
 | **Normal** | Hornet and the Shade both deal 20% less damage and Hornet's Bind heals one mask less on each of them, aiming to keep the vanilla difficulty curve with a second fighter on the field. |
 | **Hard** | Needle and nail fall to 60%, the Shade carries fewer masks and its Focus no longer reaches Hornet. Demands sharper combat than vanilla Silksong, not just a longer fight. |
-| **Abyss** | Entirely unfair, and meant to be. Half damage from needle and nail, a Shade on a single mask, and healing that reaches neither of you. A challenge to be beaten rather than a difficulty to be played at. |
+| **Abyss** | Entirely unfair, and meant to be. Half damage from needle and nail, a Shade on a single mask, and a Bind that returns Hornet one. The Shade can still heal you both and can still be revived — on one mask it has little healing of its own to do, so it becomes Hornet's healer rather than a liability. |
 
 Underneath, everything is adjustable by hand:
 
