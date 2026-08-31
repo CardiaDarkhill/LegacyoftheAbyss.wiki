@@ -34,7 +34,7 @@ end of whichever file you happened to open.
 | `ShadeSettingsMenu.NewGame.cs` | The screen shown when a new game starts, and the `UIManager.StartNewGame` intercept behind it. A sibling of these screens because it is the same toolkit, but it keeps its own screen and lifecycle and never touches `mainScreen`, `allScreens` or `built` — the pause build hides the pause menu behind itself, which is not something to be doing on the title screen |
 | `ShadeSettingsMenu.Lifecycle.cs` | Top-level entry points: `Build`, `Inject`, `Show`, `HideImmediate`, `Hide`, `Clear`; plus the game-asset lookups the screens are built from — `FindGameSliderTemplate` and `ResolvePaneButtonSkin` |
 
-### Three rules this menu learned the hard way
+### Four rules this menu learned the hard way
 
 **Clone the control, then cut it down through its own references.** Rebuilding a borrowed widget by
 hand does not work — four rounds went on the slider that way, each a fresh guess about a rect that
@@ -60,8 +60,20 @@ glyph resolved at build time showed keyboard key caps to a controller player for
 `PanePromptGlyphDriver` subscribes to `InputHandler.RefreshActiveControllerEvent` and redraws on
 `OnEnable` as well, for what changed while the screen was shut.
 
+**Clone the screen whose shape you are building, not the one whose subject matches.** The new-game
+screen was first cloned from the game's own Mode Select, because that is the screen it stands in for.
+Mode Select's rows are composites — a title, a description and a glow — so every row came out reading
+"Normal play mode." under a label that had gone into a different `Text`, and enough of the screen's
+own furniture survived that "Mode Select", "Classic" and "Steel Soul" drew straight through ours. The
+Options screen is a plain list of one-line buttons, which is what these rows actually are, and it is
+the one every working screen here is built from. Subject matter is not shape.
+
 > Adding a new settings screen follows `BuildLoggingMenu` in `Menus.cs`, and gets instantiated
 > and built from `Lifecycle.cs`.
+
+> `CreateContentRoot` strips a clone down to its back button. It snapshots the children before
+> destroying any of them: `Transform`'s enumerator walks by index and `DestroyImmediate` removes the
+> child there and then, so destroying inside the loop shifts every later child down one and skips it.
 
 ## `LegacyHelper.ShadeController` — the Shade itself
 
