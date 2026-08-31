@@ -34,7 +34,7 @@ end of whichever file you happened to open.
 | `ShadeSettingsMenu.NewGame.cs` | The screen shown when a new game starts, and the `UIManager.StartNewGame` intercept behind it. A sibling of these screens because it is the same toolkit, but it keeps its own screen and lifecycle and never touches `mainScreen`, `allScreens` or `built` — the pause build hides the pause menu behind itself, which is not something to be doing on the title screen |
 | `ShadeSettingsMenu.Lifecycle.cs` | Top-level entry points: `Build`, `Inject`, `Show`, `HideImmediate`, `Hide`, `Clear`; plus the game-asset lookups the screens are built from — `FindGameSliderTemplate` and `ResolvePaneButtonSkin` |
 
-### Four rules this menu learned the hard way
+### Five rules this menu learned the hard way
 
 **Clone the control, then cut it down through its own references.** Rebuilding a borrowed widget by
 hand does not work — four rounds went on the slider that way, each a fresh guess about a rect that
@@ -59,6 +59,17 @@ after launch, before a pad has necessarily been seen, and then kept for the sess
 glyph resolved at build time showed keyboard key caps to a controller player for the whole run.
 `PanePromptGlyphDriver` subscribes to `InputHandler.RefreshActiveControllerEvent` and redraws on
 `OnEnable` as well, for what changed while the screen was shut.
+
+**A borrowed control keeps its old job until `EventTrigger` is cut out of it.** The game wires its
+Options rows to navigate from a Submit entry on an `EventTrigger`, not from
+`MenuButton.OnSubmitPressed` — and `EventTrigger` dispatches *alongside* the button rather than
+through it, so clearing the button's listeners disconnects nothing. It also lives in a UnityEngine
+namespace, which is exactly what `SanitizeSelectableHierarchy`'s "strip anything that is not Unity's"
+test waves through. Every row of the new-game screen therefore opened the base game's Game Options
+screen when pressed. The pause screens had been doing this the whole time and only escaped the
+symptom because they hide `gameOptionsMenuScreen` and swallow `ShowMenu` for it while they are up.
+`StripBorrowedEventTriggers` now runs over cloned rows, the back button (which the child sweep skips
+so that it survives at all) and the screen root.
 
 **Clone the screen whose shape you are building, not the one whose subject matches.** The new-game
 screen was first cloned from the game's own Mode Select, because that is the screen it stands in for.
