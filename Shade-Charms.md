@@ -60,7 +60,8 @@ Forty-two charms, all drawn from the first game.
 | Dreamshield | 3 |
 
 The last ten were brought across from the Knight in Silksong mod, with its author's permission.
-Five are sold by the Bonebottom shopkeeper and five by Grindle, rather than resting in the world.
+Like the rest, each of them rests somewhere in the world; they were briefly sold by the Bonebottom
+shopkeeper and Grindle while their permanent homes were being chosen.
 
 ## Breaking and mending
 
