@@ -71,6 +71,13 @@ nothing; the answers are only written when **Begin** is pressed.
 | --- | --- | --- |
 | `shadeNewGameOptionsEnabled` | `true` | Whether the screen is shown. Off starts the game the way it did before the screen existed, which also leaves the previous run's charms on the slot. |
 
+Difficulty belongs to the **save profile**, not to the install: each file remembers its own, and
+switching files switches difficulty with them. `config.json` still holds the live values — it is
+what the Difficulty screen writes and what the game reads while playing — but the profile in play is
+the authority, and its settings are pushed onto the config when it loads. A profile with nothing
+stored adopts whatever is in `config.json` at the time, so a save from before this keeps being
+played at the difficulty it was on and only diverges once its Difficulty screen is next touched.
+
 ### Difficulty presets
 
 The **Difficulty** screen offers four presets, each of which writes *every* value in this section —
@@ -278,6 +285,7 @@ the same side of the screen. The column is hidden until the first vessel is earn
 
 | Field | Default | What it does |
 | --- | --- | --- |
+| `debugShowCollectedPickupsOnMap` | `false` | Makes Wayward Compass mark pickups that have already been collected as well as the ones that have not — a surveying tool for deciding where a new pickup should go, since a compass that hides the collected ones cannot show what is already nearby. Wayward Compass still has to be equipped. **Map Shows Collected Pickups** in Debug Options. |
 | `debugKeysEnabled` | `false` | Enables the developer HP/SOUL cheat keys polled by `SimpleHUD.Update`. Off by default so shipped builds neither poll six keys every frame nor expose the cheats. |
 
 The bindings themselves live under `shadeInput` — see [[Controls and Bindings]].

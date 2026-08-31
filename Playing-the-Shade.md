@@ -93,6 +93,10 @@ Underneath, everything is adjustable by hand:
 Left and right adjust a slider; the shoulder buttons move between the Damage and Healing columns.
 See [[Configuration Reference]] for the underlying values.
 
+Difficulty belongs to the **save file**, not to the install, so two people sharing a copy can play
+two files at two difficulties. A file saved before this keeps whatever difficulty it was being
+played at until its Difficulty screen is next touched.
+
 ## Enemies and the Shade
 
 Alerted enemies can chase, face and shoot at the Shade instead of Hornet when it is the nearer
