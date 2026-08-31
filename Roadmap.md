@@ -77,7 +77,7 @@ We should implement a system that allows the Shade/Knight to gain an extra soul 
 Currently when starting a new game we don't really do anything at all for the user.
 Not only do we just set all settings to their defaults, we don't even seem to reset the shades progress on that save file.
 When starting a new game we should bring up a screen with several options:
-- Reset Shade Progress? Yes/No (Default Yes, hide this option is no file is detected)
+- Reset Shade Progress? Yes/No (Default Yes, hide this option if no file is detected)
 -- Helper text: Would you like to reset the charm and charm notch progress for this save slot?
 - Difficulty? Easy/Normal/Hard/Abyss (Default Normal, current Abyss becomes hard, create a new, much harder preset for Abyss)
 -- Helper text: Easy is vanilla Silksong, Normal should be about as hard as the base game, Hard will significantly test you. Abyss is entirely unfair.
