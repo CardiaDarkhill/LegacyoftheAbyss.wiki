@@ -16,6 +16,10 @@ is built around flight rather than platforming.
   spells grants or upgrades one: the first three unlock Vengeful Spirit, Howling Wraiths and
   Desolate Dive, and the remaining three upgrade them to their abyss variants (Shade Soul,
   Abyss Shriek, Descending Dark).
+- **SOUL.** The Shade carries 99 SOUL, and up to three **Soul Vessels** behind that — one for
+  every two increases to Hornet's silk maximum, 33 SOUL each. Nothing is spent out of a vessel:
+  they refill the meter a second after it has room, so they read as three casts in a row rather
+  than as one long bar. The nail fills them more slowly than it fills the meter.
 - **Healing.** The Shade heals with Focus, and also heals when Hornet uses Bind nearby.
 - **Revival.** The Shade has half as many masks as Hornet by default, rounded up — the
   **Shade Masks** setting on the Difficulty screen moves that share. When it dies, Hornet can
@@ -50,16 +54,30 @@ Hornet can pogo off the Shade. This makes a large number of sequence skips possi
 **nothing in the mod balances for that or protects your story progression**. Using the Shade to
 reach places the game does not expect you to reach is entirely allowed — at your own risk.
 
+## Starting a new game
+
+Starting a new game asks three questions first:
+
+- **Reset Shade Progress** — whether to clear that save slot's charms and charm notches. Offered
+  only when the slot has some; a slot with nothing on it is not asked about.
+- **Difficulty** — one of the four presets below.
+- **Character** — the Shade or the Knight. See [[Characters]]; the Knight may struggle with some
+  platforming sections.
+
+Backing out returns to the save slots and changes nothing. All three can still be changed later
+from the pause menu, apart from the reset, which only makes sense at the start of a run.
+
 ## Difficulty
 
-The **Difficulty** screen leads with three presets. Pick one and every other setting on the screen
+The **Difficulty** screen leads with four presets. Pick one and every other setting on the screen
 follows; nudge any of them afterwards and the preset reads **Custom**.
 
 | Preset | What it is |
 | --- | --- |
 | **Easy** | Silksong as it ships, with the Shade helping. Nothing is weakened to pay for it, so fights resolve faster than they were built to. |
 | **Normal** | Hornet and the Shade both deal 20% less damage and Hornet's Bind heals one mask less on each of them, aiming to keep the vanilla difficulty curve with a second fighter on the field. |
-| **Abyss** | Needle and nail fall to 60%, the Shade carries fewer masks and its Focus no longer reaches Hornet. Demands sharper combat than vanilla Silksong, not just a longer fight. |
+| **Hard** | Needle and nail fall to 60%, the Shade carries fewer masks and its Focus no longer reaches Hornet. Demands sharper combat than vanilla Silksong, not just a longer fight. |
+| **Abyss** | Entirely unfair, and meant to be. Half damage from needle and nail, a Shade on a single mask, and healing that reaches neither of you. A challenge to be beaten rather than a difficulty to be played at. |
 
 Underneath, everything is adjustable by hand:
 

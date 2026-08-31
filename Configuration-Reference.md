@@ -42,9 +42,38 @@ Melee and casts are separate multipliers on each character so the presets below 
 without touching the other. Hornet's two are split at the point her damage is finally computed,
 using the same test the game itself uses to decide whether a hit counts as a nail hit.
 
+### Soul Vessels
+
+The companion carries up to three Soul Vessels, earned one at a time for every two points Hornet's
+silk maximum rises above the 9 she starts with. Each holds 33 SOUL *behind* the meter rather than
+extending it: nothing is ever spent out of a vessel, and a vessel pours back into the meter a moment
+after the meter has room. The vessel count is derived from Hornet's save rather than stored, so it
+needs no migration and cannot drift out of step with her.
+
+The nail pays a reduced rate into the vessels once the meter is full — 6 rather than 11, 8 with Soul
+Catcher, 12 with Soul Eater, 14 with both — exactly as in Hollow Knight. Every other source of SOUL
+fills them at its normal rate.
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| `shadeSoulVesselsEnabled` | `true` | Whether the vessels are earned at all. Off leaves the companion on its base 99 SOUL and takes the vessels off the HUD. |
+| `shadeSoulVesselDrainDelay` | `1.0` | Seconds the meter must have room before a vessel starts pouring into it. The delay is what makes the vessels read as a reserve rather than as a longer bar. |
+| `shadeSoulVesselDrainRate` | `33` | SOUL per second moved from the vessels into the meter — one vessel a second. |
+
+### Starting a new game
+
+Starting a new game asks three questions before the game begins: whether to erase that save slot's
+shade progress (offered only when the slot has some), which difficulty to play at, and whether to
+play as the Shade or the Knight. Backing out of the screen returns to the save slots and changes
+nothing; the answers are only written when **Begin** is pressed.
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| `shadeNewGameOptionsEnabled` | `true` | Whether the screen is shown. Off starts the game the way it did before the screen existed, which also leaves the previous run's charms on the slot. |
+
 ### Difficulty presets
 
-The **Difficulty** screen offers three presets, each of which writes *every* value in this section —
+The **Difficulty** screen offers four presets, each of which writes *every* value in this section —
 they are complete states, not deltas, so selecting one always lands somewhere known. Nothing is
 stored to say which is selected: the menu reads the values back and shows the preset they match, or
 **Custom** when they match none.
@@ -53,7 +82,8 @@ stored to say which is selected: the menu reads the values back and shows the pr
 | --- | --- |
 | **Easy** | The shipped defaults. Vanilla Silksong with the Shade helping and nothing weakened to pay for it. |
 | **Normal** | All four damage multipliers to `0.8`; `bindHornetHeal` `2` and `bindShadeHeal` `1`. Aims to keep the vanilla difficulty curve with a second fighter on the field. |
-| **Abyss** | Normal, plus needle and nail to `0.6`, `focusHornetHeal` `0` and `shadeMaskFraction` `0.4`. Asks for sharper combat than vanilla. |
+| **Hard** | Normal, plus needle and nail to `0.6`, `focusHornetHeal` `0` and `shadeMaskFraction` `0.4`. Asks for sharper combat than vanilla. This is what used to be called Abyss — a run already at these values keeps them and simply reads by the new name. |
+| **Abyss** | Deliberately unfair. Needle and nail to `0.5`, silk skills and spells to `0.6`, `bindHornetHeal` `1`, `bindShadeHeal` `0`, both Focus heals `0`, and `shadeMaskFraction` at its floor of **Always 1**. A challenge to be beaten rather than a difficulty to be played at. |
 
 `shadeMaskFraction`'s lowest step means "one mask, whatever Hornet has" rather than a literal tenth,
 because 10% of Hornet is one mask for most of a run and stops being one exactly when the run is
@@ -224,6 +254,22 @@ once a charm is putting something in it.
 | `hudBuffIconSize` | `34` | Icon box, in reference pixels. |
 | `hudBuffIconScale` | `1.0` | Multiplier on that, for retuning without disturbing the spacing maths. |
 | `hudBuffIconSpacing` | `6` | Gap between icons, in reference pixels. |
+
+### The Soul Vessels
+
+A column of orbs beside the soul meter, one per vessel earned, each drawn in one of Hollow Knight's
+five fill states. Hollow Knight hangs them off the left of its orb; this HUD is that one mirrored
+into the top-right corner, so they default to the right of the orb — the same side of the orb, not
+the same side of the screen. The column is hidden until the first vessel is earned.
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| `hudVesselsEnabled` | `true` | Draw the column at all. |
+| `hudVesselOffsetX` | `86` | Where the column sits, relative to the orb's centre. |
+| `hudVesselOffsetY` | `0` | Height relative to the orb's centre. The column stays centred on this as vessels are earned. |
+| `hudVesselSize` | `30` | The vessel body, in reference pixels. A full vessel draws larger than this because it carries its glow, which is deliberate. |
+| `hudVesselScale` | `1.0` | Multiplier on that, for retuning without disturbing the spacing maths. |
+| `hudVesselSpacing` | `4` | Gap between vessels, in reference pixels. |
 
 **Ctrl+F5** rereads `config.json` wholesale, not only these — it is the general reload.
 

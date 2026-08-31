@@ -31,6 +31,7 @@ end of whichever file you happened to open.
 | `ShadeSettingsMenu.Menus.cs` | The shorter screens: `BuildMainMenu`, `BuildCharmsMenu`, `BuildLoggingMenu`, `BuildShadeAiMenu`, `BuildShadeAiAdvancedMenu`, the description footer and `FinishOptionsScreen` |
 | `ShadeSettingsMenu.Difficulty.cs` | `BuildDifficultyMenu` and the settings it steps through — mask fraction, assist mode, presets, the header line and that screen's navigation |
 | `ShadeSettingsMenu.Controls.cs` | `BuildControlsMenu` — the binding rows and the navigation wiring between their columns |
+| `ShadeSettingsMenu.NewGame.cs` | The screen shown when a new game starts, and the `UIManager.StartNewGame` intercept behind it. A sibling of these screens because it is the same toolkit, but it keeps its own screen and lifecycle and never touches `mainScreen`, `allScreens` or `built` — the pause build hides the pause menu behind itself, which is not something to be doing on the title screen |
 | `ShadeSettingsMenu.Lifecycle.cs` | Top-level entry points: `Build`, `Inject`, `Show`, `HideImmediate`, `Hide`, `Clear`; plus the game-asset lookups the screens are built from — `FindGameSliderTemplate` and `ResolvePaneButtonSkin` |
 
 ### Three rules this menu learned the hard way
@@ -98,6 +99,7 @@ glyph resolved at build time showed keyboard key caps to a controller player for
 | `LegacyHelper.ShadeGrabRetargeting.cs` | Boss attacks landing on whoever is standing in them — attack occupancy, and refusing the game's hero-damage and grab gates |
 | `LegacyHelper.ShadeAggroTracker.cs` | Per-enemy latched decisions and re-examination |
 | `LegacyHelper.Projectile.cs` | Projectile behaviour |
+| `LegacyHelper.ShadeController.SoulVessels.cs` | The Soul Vessel reserve: what fills it, and the clock that empties it back into the meter. The rules themselves are in `Shade/ShadeSoulVessels.cs`, which holds no Unity object and is where they are tested |
 | `LegacyHelper.ShadePogoPuff.cs`, `…ShadePogoResponder.cs` | Hornet pogoing off the Shade |
 
 ## HUD
@@ -105,11 +107,12 @@ glyph resolved at build time showed keyboard key caps to a controller player for
 `HUD.Core.cs` (lifecycle and update), `HUD.UI.cs` (layout and drawing), `HUD.Assets.cs`,
 `HUD.Audio.cs`, `HUD.Data.cs`, `HUD.Tuning.cs` (the live layout knobs, re-applied every frame),
 `HUD.Buffs.cs` (the companion's buff bar — a row of status icons fed from a list, so adding one is
-an entry in what `PushBuffsToHud` gathers rather than a change to the HUD).
+an entry in what `PushBuffsToHud` gathers rather than a change to the HUD), `HUD.Vessels.cs` (the
+Soul Vessel column; the arithmetic it draws lives in `Shade/ShadeSoulVessels.cs`).
 
 ## Standalone
 
-`ModConfig.cs` (config model + `ModPaths` + `DifficultyPreset`, the three difficulty presets and
+`ModConfig.cs` (config model + `ModPaths` + `DifficultyPreset`, the four difficulty presets and
 the read-back that labels a hand-tuned set as Custom), `LoggingManager.cs`, `HornetInput.cs`,
 `ShadeInputConfig.cs`, `MenuStateUtility.cs`, `ShadeUnlockPopup.cs`, `ShadeUnlockPickup.cs`,
 `SystemRuntimeIsExternalInit.cs`.

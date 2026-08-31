@@ -65,26 +65,6 @@ What remains is the part that needs level data the mod does not have:
   level data as the point above, which is why the two are one item rather than two.
 
 
-### Soul Vessels — (Easy-medium?)
-
-Currently there's no way to gain Soul Vessels like those from the first Hollow Knight game.
-These allow the Shade/Knights maximum soul to scale beyond the normal maximum of 100.
-We should implement a system that allows the Shade/Knight to gain an extra soul vessel for every 2 increases to Hornets Silk maximum.
-
-
-### New Save File Options — (???)
-
-Currently when starting a new game we don't really do anything at all for the user.
-Not only do we just set all settings to their defaults, we don't even seem to reset the shades progress on that save file.
-When starting a new game we should bring up a screen with several options:
-- Reset Shade Progress? Yes/No (Default Yes, hide this option if no file is detected)
--- Helper text: Would you like to reset the charm and charm notch progress for this save slot?
-- Difficulty? Easy/Normal/Hard/Abyss (Default Normal, current Abyss becomes hard, create a new, much harder preset for Abyss)
--- Helper text: Easy is vanilla Silksong, Normal should be about as hard as the base game, Hard will significantly test you. Abyss is entirely unfair.
-- Character? Knight/Shade (Default Shade)
--- Helper text: Would you like to play as the Shade or the Knight? (Special thanks to Shownyoung for their work on the Knight in Silksong mod and their help with this feature!) WARNING: The Knight may struggle with some platforming sections.
-
-
 ## Out of project scope
 
 Below are some ideas that were considered or scoped out during development, some of which would likely result
