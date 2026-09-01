@@ -32,7 +32,7 @@ end of whichever file you happened to open.
 | `ShadeSettingsMenu.Difficulty.cs` | `BuildDifficultyMenu` and the settings it steps through — mask fraction, assist mode, presets, the header line and that screen's navigation |
 | `ShadeSettingsMenu.Controls.cs` | `BuildControlsMenu` — the binding rows and the navigation wiring between their columns |
 | `ShadeSettingsMenu.NewGame.cs` | The screen shown when a new game starts, and the `UIManager.StartNewGame` intercept behind it. A sibling of these screens because it is the same toolkit, but it keeps its own screen and lifecycle and never touches `mainScreen`, `allScreens` or `built` — the pause build hides the pause menu behind itself, which is not something to be doing on the title screen |
-| `ShadeSettingsMenu.Lifecycle.cs` | Top-level entry points: `Build`, `Inject`, `Show`, `HideImmediate`, `Hide`, `Clear`; plus the game-asset lookups the screens are built from — `FindGameSliderTemplate` and `ResolvePaneButtonSkin` |
+| `ShadeSettingsMenu.Lifecycle.cs` | Top-level entry points: `Build`, `Inject`, `Show`, `HideImmediate`, `Hide`, `Clear`; plus the game-asset lookups the screens are built from — `FindGameSliderTemplate` and `ResolvePaneButtonSkin`. `Inject` places its pause-menu row directly above Quit, in the sibling order the layout draws *and* in the `MenuButtonList` entries the stick walks — they are separate lists and a row in one but not the other can be clicked without being selectable |
 
 ### Five rules this menu learned the hard way
 
