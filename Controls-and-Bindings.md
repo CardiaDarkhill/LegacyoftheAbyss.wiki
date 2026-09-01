@@ -129,6 +129,22 @@ is plugged in, rather than whichever device was touched last.
 `shadeInput.controllerDeadzone` (default `0.25`, clamped to `0.01`–`1.0`) is the stick deadzone
 applied to the Shade's analogue inputs.
 
+A Shade control bound to a controller answers to **that pad and no other**. A binding may name its
+own device (rebinding records the pad it was pressed on) or leave it unset and follow
+`controllerDeviceIndex`; either way, if that controller is not attached the control simply does
+nothing. It deliberately does not fall back to whichever pad was last used — that would put the
+Shade in the other player's hands.
+
+The one deliberate exception is **Command Shade**, which is pinned to the first controller: ordering
+the Shade about is Hornet's player's control rather than the Shade player's. Pause, the
+inventory-open binds and quick map are also answerable from either pad, for the same reason — they
+belong to whoever is sitting there, not to a character.
+
+> **Rebinding on a pad.** Press the button on the controller that should own it. Unity also exposes
+> pad buttons as device-agnostic `JoystickButton` keycodes, which fire on *every* attached
+> controller; bindings are no longer captured or read that way, and any saved before this are
+> cleared on load with a warning so they can be rebound.
+
 ## Hornet's input mode
 
 Two config flags decide what Hornet responds to, and the presets set them for you:
