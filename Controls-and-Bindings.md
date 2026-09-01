@@ -103,6 +103,24 @@ lockout stands down whenever a Shade menu is open).
 
 To drive the Shade by hand again, switch the AI off on the **Shade AI** screen.
 
+## Who owns a pad, and when
+
+The Shade player's controller is kept away from Hornet during ordinary play, and deliberately handed
+back during menus and scene loads — that is how the Shade player pauses, opens the inventory and
+works the charm pane.
+
+That hand-back is why the active device has to be managed rather than left alone. InControl gives a
+`PlayerActionSet` exactly one device, chosen as whichever was most recently used, and it stays there
+while a button is held. A Shade player holding anything across a room transition or the quick map
+would therefore leave their pad as the active device once ordinary play resumed — and since that
+pad is then blocked from driving Hornet, she had no input at all until they let go. The active
+device is now put back to the last one that was Hornet's rather than to whatever it happened to be a
+frame earlier.
+
+> It is put back to a device of *hers*, never to nothing. Forcing the active device to null on a
+> gameplay frame takes Hornet's own controller with it — an earlier attempt at this did exactly
+> that, and it is why the restore stands down rather than clearing when there is nothing to restore.
+
 ## How a binding is named on screen
 
 Mouse buttons are shown as **LMB**, **RMB** and **MMB** rather than by Unity's zero-based enum
