@@ -149,6 +149,7 @@ HP threshold classified ordinary late-game enemies as bosses and emptied the met
 | `knightStepHeight` | `0.35` | How high a lip the Knight steps over rather than stopping at, as a share of its own height. Hornet is moved by Unity's physics, which rides her over small irregularities on its own; the Knight is moved by a swept cast, which stops at anything it touches — including seams between terrain colliders and ground a couple of centimetres uneven. `0` switches stepping off. |
 | `knightLightIntensityMultiplier` | `1.5` | Multiplies `shadeLightIntensity` while a companion wears the Knight. |
 | `shadeLightEnabled` | `true` | Gives the Shade a copy of Hornet's light, so it lights dark rooms and stays visible away from her. |
+| `shadeLightGlowIntensityCap` | `1.0` | Ceiling on the *visible* halo only, leaving the full intensity to the darkness cutout that actually lifts darkness. `1` means the companion's halo is never brighter than Hornet's own. The halo is drawn behind the companion, so raising this brightens what is around it rather than washing it out. |
 | `shadeLightIntensity` | `2.5` | Peak brightness multiplier, reached when the Shade is clear of Hornet's light. `1` matches her; above that saturates. |
 | `shadeLightRadiusScale` | `0.5` | Peak radius multiplier, reached at the edge of Hornet's light. `1` matches her radius. |
 | `shadeLightFalloffRadius` | `10.0` | World-unit distance from Hornet over which the two above fade in. `0` measures it from her own light instead. |

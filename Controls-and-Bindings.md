@@ -4,70 +4,64 @@ Everything here is rebindable from **Pause menu → Legacy of the Abyss → Cont
 has a **primary** and a **secondary** binding, and either can be a keyboard key or a controller
 control.
 
-## Default bindings (Shade)
+## Default bindings (companion)
 
-The default assumes Hornet is on a controller and the Shade is on mouse and keyboard.
+**Hollow Knight's own keyboard layout**, action for action, so a player arriving from that game
+already knows the controls. It assumes Hornet is on a controller and the companion has the keyboard
+to itself — which is what Assign Devices arranges: putting Hornet on a pad clears her keyboard
+bindings, so nothing is left on these keys to collide with.
 
-| Action | Primary | Secondary |
-| --- | --- | --- |
-| Move left | `A` | — |
-| Move right | `D` | — |
-| Move up | `W` | — |
-| Move down | `S` | — |
-| Cast spell | `Space` | — |
-| Nail (sideslash) | `J` | Left mouse button |
-| Nail up | `E` | — |
-| Nail down | `Q` | — |
-| Teleport to Hornet | `K` | — |
-| Focus (heal) | `H` | — |
-| Sprint / Dash | `Left Shift` | — |
-| Jump (Knight) | `L` | — |
-| Command Shade | Middle mouse | Left stick click (first pad) |
+| Action | Hollow Knight's row | Primary | Secondary |
+| --- | --- | --- | --- |
+| Move | Up / Down / Left / Right | Arrow keys | — |
+| Nail (sideslash) | Attack | `X` | — |
+| Nail down — **and Jump, for the Knight** | Jump | `Z` | — |
+| Nail up | *(Super Dash)* | `S` | — |
+| Focus (heal) | Focus / Cast | `A` | — |
+| Cast spell | Quick Cast | `F` | — |
+| Sprint / Dash | Dash | `C` | — |
+| Teleport to Hornet | *(Dream Nail)* | `D` | — |
+| Swap character | — | `V` | Right stick click |
+| Command Shade | — | Middle mouse | Left stick click (first pad) |
 
 Up, down and side slashes each get their own key rather than being derived from a movement
 direction — a flying character cannot reliably express "slash downward" by holding down.
 
-**Jump** only does anything for a companion set to the Knight ([[Characters]]); the Shade flies and
-has nothing to jump with. It is bound to keys and buttons the Shade does not use, so the two
-characters share one set of bindings without conflicting. **Sprint** doubles as the Knight's dash,
-which is why it is labelled "Sprint / Dash".
+The three actions Hollow Knight has no row for take the keys its unimplemented rows leave free under
+the same resting hand: teleport on Dream Nail's `D`, nail up on Super Dash's `S`, and character swap
+on `V` beside the dash key.
+
+**Jump and nail down are one binding**, not two. The Knight has no down slash of its own — it aims
+with the movement keys — so the slot does double duty, and the Shade has nothing to jump with.
+**Sprint** likewise doubles as the Knight's dash, which is why it is labelled "Sprint / Dash".
 
 Assist mode and the Shade AI switch used to be bindable here as well. Neither is any more: assist
 mode is a row on the **Difficulty** screen and the AI has its own screen, so there is nothing left
 to mis-hit mid-fight. An older `config.json` listing those two bindings still loads; they are simply
 ignored.
 
-## Presets
+## Assign Devices
 
-The Controls screen offers four one-click presets. Each sets both the Shade's bindings **and**
-Hornet's input mode.
+The one-click presets are gone. They wrote a whole layout for both players at once — which pad,
+which buttons, and whether Hornet kept her keyboard — from a time when there was no way to say who
+was holding what. **Assign Devices** asks that directly instead: each player presses a button on the
+device they are holding, and a preset could only ever disagree with the answer.
 
-| Preset | Shade | Hornet |
-| --- | --- | --- |
-| **Default** | The keyboard layout above | Controller; Hornet's keyboard hotkeys stay disabled |
-| **Two Controllers** | Second controller, dedicated buttons | First controller |
-| **Keyboard Only** | Numeric keypad | Left side of the keyboard; controllers disabled |
-| **Shade Controller** | First controller | Left side of the keyboard; controller disabled |
+What it does with the answer depends on whether a player changed *kind* of device:
 
-### Keyboard Only — Shade layout
+- **Staying on the same kind** — every button already chosen is kept, and only the pad each binding
+  names is moved. Moving between two controllers does not cost you your remapping.
+- **Crossing between keyboard and controller** — that device's whole layout is applied instead. The
+  two share no controls, so there is no button on a pad a rebound key could be carried across to.
 
-| Action | Primary | Secondary |
-| --- | --- | --- |
-| Move | Arrow keys | — |
-| Cast spell | `Keypad 1` | — |
-| Nail | `Keypad 2` | `Right Shift` |
-| Nail up | `Keypad 8` | — |
-| Nail down | `Keypad 5` | — |
-| Teleport | `Keypad 3` | — |
-| Focus | `Keypad Enter` | — |
-| Sprint / Dash | `Keypad 0` | — |
-| Jump (Knight) | `Keypad .` | — |
-| Command Shade | Middle mouse | — |
+Putting the companion on the keyboard gives it the default layout above; putting Hornet on a pad
+clears her keyboard bindings so the board is the companion's alone.
 
-### Two Controllers — Shade layout
+### Controller — companion layout
 
 Left stick to move, right bumper to cast, face buttons for the three nail directions and focus,
-left stick click to teleport, right trigger to sprint, left bumper to jump.
+left stick click to teleport, right trigger to sprint, right stick click to swap character. Jump is
+the nail-down face button, the same double duty the keyboard layout gives `Z`.
 
 ## Commanding an AI Shade
 

@@ -93,7 +93,7 @@ That covers both a direct/Steam launch and a mod-manager launch. Details in
 This wiki is the home for prose documentation. Two files stay in the repository:
 
 - `README.md` — short project introduction and links here.
-- `AGENTS.md` — the working brief for coding agents.
+- `CLAUDE.md` — the working brief for coding agents.
 
 Prefer adding a wiki page over adding a new `.md` to the repository root.
 

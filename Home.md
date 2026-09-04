@@ -50,7 +50,7 @@ Requires [BepInExPack for Silksong](https://thunderstore.io/c/hollow-knight-silk
 Two files remain in the repository and are the intended entry points from the code side:
 
 - **`README.md`** — the short project introduction and links here.
-- **`AGENTS.md`** — the working brief for coding agents: repository layout, build/deploy rules,
+- **`CLAUDE.md`** — the working brief for coding agents: repository layout, build/deploy rules,
   and the constraints that must not be broken. It links into this wiki for anything longer.
 
 `REFACTOR_NOTES.md`, `ROADMAP.md` and `PUBLISHING.md` have been retired; their content lives on

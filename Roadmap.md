@@ -194,5 +194,5 @@ The Shade Lord would be a completely new boss fight that relies on the mechanics
   mod lives directly inside the live game's `BepInEx/plugins/` folder, so the four-levels-up
   fallback in `Tests/LegacyoftheAbyss.Tests.csproj` resolves correctly.
 - **Orientation.** [[Architecture Overview]] for how the pieces fit together, [[Code Map]] for
-  which file holds what, and `AGENTS.md` in the repository root for the constraints that must not
+  which file holds what, and `CLAUDE.md` in the repository root for the constraints that must not
   be broken.
