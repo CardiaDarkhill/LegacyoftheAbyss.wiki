@@ -151,6 +151,26 @@ dotnet build LegacyoftheAbyss.csproj -c Release -p:Version=x.y.z -p:CreateDistri
   the zip it writes to `./build/` (gitignored). That is also the exact zip CI publishes, so it is
   the cheapest way to eyeball a release before shipping it.
 
+> **Delete `obj/` before you launch the game again.** Both staging folders sit inside the live
+> `BepInEx/plugins/` tree, and each one contains a real `LegacyoftheAbyss.dll` — so a packaging
+> build leaves *two* extra loadable copies of the plugin behind it. They share the BepInPlugin GUID
+> with the build you are actually testing and there is no reliable way for BepInEx to prefer the
+> right one. This is the whole reason `CreateDistributionPackages` is opt-in; the flag stops the
+> duplicates appearing on ordinary Release builds, it does not clean up after a real one.
+>
+> CI never has this problem because the runner is thrown away.
+
+### Publishing to one platform only
+
+Untick either checkbox on the Run-workflow form. One thing to know if you untick Thunderstore: the
+tcli steps are skipped along with it, so the fallback artifact for that run contains the staging
+folders but **no** `build/*.zip`. Build that half locally with the two commands above.
+
+Publishing to Thunderstore by hand is not needed just to update the listing text. The description
+shown on the package page is `BuildTemplates/Thunderstore/README.md`, which tcli packs into the zip
+as `README.md`, so any publish of a new version updates the page - CI or manual alike. What has to
+happen first is that the file is actually up to date.
+
 ## tcli exit codes
 
 `tcli build` **exits 1 on warnings**, including cosmetic-looking ones, while still writing a
@@ -166,7 +186,9 @@ the workflow at the build step for that reason alone.
 
 1. `dotnet build -c Release` and `dotnet test -c Release` pass locally.
 2. `CHANGELOG.md` has an entry for the new version.
-3. `BuildTemplates/Thunderstore/README.md` still describes what actually ships — it is the
-   player-facing listing text.
+3. `BuildTemplates/Thunderstore/README.md` still describes what actually ships. It is the
+   player-facing listing text on **both** stores and the thing the package page renders, so a
+   feature added since the last release is invisible to everyone until this file mentions it.
+   Check the FAQ answers too, not just the feature list - they age worst.
 4. Optionally run `tcli build --package-version x.y.z` locally and eyeball the zip.
 5. Run the **Publish Release** workflow with the version number.
