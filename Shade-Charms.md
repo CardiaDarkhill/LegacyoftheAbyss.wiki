@@ -20,6 +20,7 @@ Forty-two charms, all drawn from the first game.
 | Sprintmaster | 1 |
 | Grubsong | 1 |
 | Steady Body | 1 |
+| Nailmaster's Glory | 1 |
 | Dashmaster | 2 |
 | Spell Twister | 2 |
 | Longnail | 2 |
@@ -37,13 +38,12 @@ Forty-two charms, all drawn from the first game.
 | Quick Slash | 3 |
 | Mark of Pride | 3 |
 | Quick Focus | 3 |
-| Nailmaster's Glory | 3 |
 | Carefree Melody | 3 |
 | Fragile Strength | 3 |
 | Grubberfly's Elegy | 3 |
+| Lifeblood Core | 3 |
 | Soul Eater | 4 |
 | Deep Focus | 4 |
-| Lifeblood Core | 4 |
 | Joni's Blessing | 4 |
 | Hiveblood | 4 |
 | Kingsoul | 5 |
@@ -58,6 +58,13 @@ Forty-two charms, all drawn from the first game.
 | Grimmchild | 2 |
 | Flukenest | 3 |
 | Dreamshield | 3 |
+
+**Two are not implemented yet** and say so in their own in-game description: Nailmaster's Glory
+(nail arts) and Dream Wielder (the Dream Nail). They can be found and equipped, and cost their
+notch, but have no effect until the mechanics they hang off exist.
+`Tests/ShadeCharmInventoryTests.cs` refuses any *other* charm that wires no modifier, no toggle and
+no hook — a charm that was added and never connected is indistinguishable, in play, from one whose
+effect is subtle.
 
 The last ten were brought across from the Knight in Silksong mod, with its author's permission.
 Like the rest, each of them rests somewhere in the world; they were briefly sold by the Bonebottom
@@ -114,6 +121,17 @@ Charm unlocks, the equipped loadout, collected notches and notch capacity are st
 slot under `BepInEx/config/LegacyoftheAbyss/`, separately from Hornet's save file, by
 `ShadePersistentState` and `ShadeSaveSlotRepository`.
 
+**`ShadeCharmId` is the wire format, and it is append-only.** `Collected`, `DiscoveredCharmIds`
+and `EquippedCharmLoadouts` all store the enum as a plain integer — there is no
+`StringEnumConverter` — so on disk Quick Slash is the number `5`. Inserting a member anywhere but
+the end renumbers every charm below it and hands existing saves the wrong charms, and nothing about
+that shows up in the diff of a reorder. `ShadeCharmInventoryTests` pins the whole name-to-ordinal
+map: adding a charm costs one line there, and moving one that has already shipped fails the build.
+
+`SetActiveSlot` flushes the slot on every scene entry, so this file is on a per-room write path.
+`ShadeSaveSlotRepository` keeps the JSON it last wrote per slot and skips a write that would change
+nothing.
+
 ## For contributors
 
 Charm effects are declared once, in `Shade/ShadeCharmInventory.Definitions.cs`, as a
@@ -123,6 +141,16 @@ Charm effects are declared once, in `Shade/ShadeCharmInventory.Definitions.cs`, 
 - **ability toggles** — flags such as Sharp Shadow's dash hitbox or Baldur Shell;
 - **hooks** — callbacks for charms whose behaviour is conditional (Fury of the Fallen sets a
   conditional nail-damage multiplier as health changes, for instance).
+
+**`OnApplied` runs at every door, not once per equip.** The loadout is rebuilt from baseline on
+every charm change *and* every scene change, and the companion is respawned on every scene change
+too — see the lifetime section of [[Architecture Overview]]. Stat modifiers and idempotent flag
+sets are safe because the reset zeroes them first. Anything one-off is not, and this has cost three
+bugs: Fragile Heart healed the companion in full at every door, and Hiveblood and Kingsoul each
+restarted their timer there — Hiveblood's `OnApplied` also cleared its "a mask is owed" flag, so
+taking damage and leaving the room *cancelled* the regeneration instead of delaying it. State that
+must survive belongs on `ShadeCharmInventory` (as Hiveblood's timer does) or must be derived from a
+value that already accounts for the charm, as `ResolveMaxHpFill` reads the restored maximum.
 
 The summoning charms go through `Shade/ShadeCharmSummons.cs`, which keys what it spawns per
 controller so two companions wearing the same charm each keep their own. Weaversong, Glowing Womb

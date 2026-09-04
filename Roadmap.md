@@ -7,6 +7,19 @@ record of how the code ended up organised.
 
 ## Known bugs
 
+### Hiveblood cannot regenerate lifeblood across a room change
+
+The mask half works. Its lifeblood twin does not: `_hivebloodPendingMaskRestore` lives on
+`ShadeCharmInventory`, which belongs to the companion and survives the respawn every scene change
+performs, but `hivebloodPendingLifebloodRestore` is a field on the **controller**, which does not.
+So with Joni's Blessing worn, the "a lifeblood mask is owed" obligation is dropped at every door.
+
+The fix is to move the flag beside the mask one and give the controller a getter for Joni's state,
+which also removes the asymmetry that hid this. It was left alone because the flag threads through
+ten sites in the controller's health arithmetic — `ApplyCharmHealthModifiers` maintains it,
+`Combat` raises it, `Persistence` clears it on the very spawn path that would have to restore it —
+and that arithmetic cannot be exercised outside a running game.
+
 ### Enemies don't reliably redirect their attention to the Shade
 
 Known gaps if it needs to go further, in rough priority order:

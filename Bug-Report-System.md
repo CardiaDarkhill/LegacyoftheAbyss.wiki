@@ -88,6 +88,7 @@ practice it never is.
 | `hero-damage` | Something asked to damage Hornet, via `HeroBox.CheckForDamage`. Includes zero-damage probes. |
 | `shade-damage` | A damage decision about the Shade, with the source collider and its layer. |
 | `shade-proxy-entered` | A trigger the Shade's aggro proxy walked into, with layer, tag, and whether the collider *itself* carries an FSM or a `DamageHero`. |
+| `shade-contact-refused` | A collider carrying a `DamageHero` that the companion's body-contact test turned away. Names both layers and, measured separately with `Collider2D.Distance`, whether the two really overlapped — `IsTouching` consults the layer collision matrix and the body sits on **Default**, so `overlapped=True` here is the matrix refusing a hit that landed. |
 | `hornet-spared` | A boss attack refused on Hornet's behalf because she was not standing in it. Names the gate, the occupancy reading, the hitbox that produced it, and what the Shade was given. |
 
 Repeated identical events collapse into one row carrying a count and a duration, so a per-frame

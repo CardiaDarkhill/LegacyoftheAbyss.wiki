@@ -35,9 +35,36 @@ The Shade itself is `LegacyHelper.ShadeController`, a nested partial class split
 | `Audio` | WAV loading, clip name-matching, focus and spell playback |
 | `AggroProxy` | The trigger proxy that makes enemies notice the Shade |
 | `Charms` | Charm-driven stat mutation |
+| `SoulVessels` | The SOUL reserve and its idle drain |
+| `ShadeCloak` | The Shade Cloak dash |
+| `Knight*` | The Knight's platformer body — `KnightMovement`, `KnightTerrain`, `KnightPogo`, `KnightBench`. See [[Characters]] |
 | `Persistence` | Save/load hooks |
 | `ShadowParticles` | The black-wisp emitter |
 | `Diagnostics` | Shade-side logging helpers |
+
+### Lifetime: the companion is rebuilt at every door
+
+Two things happen on **every scene change**, and together they set the rule that most charm bugs
+in this project have broken:
+
+1. `HandleFinishedEnteringScene` → `SpawnShadeAtPosition` **destroys and respawns the companion**,
+   so the `ShadeController` is a new object in every room.
+2. `BeginScene` → `ShadeRuntime.SyncActiveSlot` → `SetActiveSlot` flushes the slot and requests a
+   charm-loadout recompute, even when the slot has not changed.
+
+So `ApplyCharmLoadout` rebuilds every charm-derived stat from baseline — and runs every charm's
+`OnApplied` hook — at every door, on a controller that has never seen those charms before.
+**Nothing held on the controller can tell a genuine equip from a rebuild**; a "was this just
+equipped?" diff answers *yes* in every room.
+
+A hook whose effect is a one-off — a heal, a timer reset, a spawn — must therefore decide from
+state that outlives the respawn: `ShadeCharmInventory` and `ShadePersistentState` both hang off
+`ShadeCompanion`, which does. Stat modifiers and idempotent flag sets are safe, because
+`ResetStatsToBaseline` zeroes them immediately beforehand.
+
+The hook dispatch order inside `ApplyCharmLoadout` is load-bearing: `OnRemoved` for departed charms
+runs **first**, while the arithmetic it is undoing still stands; then the reset; then `OnApplied`
+for what is still worn.
 
 Rendering lives one level up, in `LegacyHelper.ShadeRendering.cs` — sorting layer, draw order and
 the Hornet-material clone. See the rendering section of [[Configuration Reference]] for why the

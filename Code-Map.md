@@ -17,6 +17,7 @@ end of whichever file you happened to open.
 | `ShadeInventoryPane.RootSizing.cs` | `ConfigureFromTemplate`, standalone root-size fallback, Trajan font resolution, overlay canvas setup, inventory binding, pane list attach/detach |
 | `ShadeInventoryPane.CharmGrid.cs` | Charm grid layout metrics and columns, highlight rect, `RebuildUI`/`BuildUI`, icon pool, notch sprites, equipped-overcharm backdrop and bounds |
 | `ShadeInventoryPane.Animation.cs` | Overcharm-attempt and charm-flight animations, shake, overlay animation bookkeeping, notch meter rendering, equipped row, selection/refresh state |
+| `ShadeInventoryPane.EquippedRow.cs` | Moving the cursor up out of the grid into the Equipped row and back — focus state, left/right along the row, re-seating after an equip or unequip. A second view onto the same selection: focusing a slot points `selectedIndex` at that charm's grid entry, so the detail panel, notch meter and Submit keep working unchanged |
 | `ShadeInventoryPane.InputAndDetail.cs` | Shade and hero directional input polling, `Update`/`LateUpdate`, detail panel rendering, `InventoryPane` overrides |
 | `ShadeInventoryPaneIntegration.cs` | `SimpleCanvasNestedFadeGroup` and `ShadeInventoryPaneIntegration` — the reflection-based hook registering the pane into the game's `InventoryPaneList`, plus input-binding capture/restore. **Separate types**, never part of `ShadeInventoryPane` — they just shared a file |
 
@@ -105,7 +106,12 @@ the one every working screen here is built from. Subject matter is not shape.
 | `…ShadeController.Ai.cs` | The AI driver: builds the snapshot the brain reads, publishes its plan as synthesised input, threat scanning, attack-rate cap, SOUL reserve, and the `shade-ai` event lines |
 | `…ShadeController.AiCommand.cs` | The **Command Shade** reticle and the order behind it — state machine, mouse/stick aiming, the generated reticle sprite |
 | `…ShadeController.Diagnostics.cs` | Shade-side diagnostic helpers |
-| `…ShadeController.KnightMovement.cs` | The Knight's platformer body: gravity and ground/wall probing, jump with coyote time and buffering, dash (Mothwing and Shade Cloak), wall slide and wall jump, the pogo bounce, swept collision, the teleport leash, and its tk2d animation state |
+| `…ShadeController.SoulVessels.cs` | The SOUL reserve: vessel fill, and the idle drain that feeds it back into the meter after a delay |
+| `…ShadeController.ShadeCloak.cs` | The Shade Cloak dash — invulnerability window and its trail |
+| `…ShadeController.KnightMovement.cs` | The Knight's platformer body: gravity, the step, jump with coyote time and buffering, dash (Mothwing and Shade Cloak), wall slide and wall jump, freezes, the teleport leash, and its tk2d animation state |
+| `…ShadeController.KnightTerrain.cs` | The Knight's ground and wall probes, terrain mask, swept collision and step-over |
+| `…ShadeController.KnightPogo.cs` | The Knight's downstrike bounce — surface rules and balloon launch |
+| `…ShadeController.KnightBench.cs` | The Knight sitting on a bench |
 | `…ShadeController.CharmSummonEffects.cs` | Flukenest, Spore Shroom and Gathering Swarm's toggles, plus `SpawnCharmDamageBurst`, the damage volume Defender's Crest and Thorns of Agony also use |
 
 ## `LegacyHelper` — plugin and glue
@@ -137,7 +143,7 @@ Soul Vessel column; the arithmetic it draws lives in `Shade/ShadeSoulVessels.cs`
 
 `ModConfig.cs` (config model + `ModPaths` + `DifficultyPreset`, the four difficulty presets and
 the read-back that labels a hand-tuned set as Custom), `LoggingManager.cs`, `HornetInput.cs`,
-`ShadeInputConfig.cs`, `MenuStateUtility.cs`, `ShadeUnlockPopup.cs`, `ShadeUnlockPickup.cs`,
+`ShadeInputConfig.cs`, `MenuStateUtility.cs`, `ShadeUnlockPopup.cs`,
 `SystemRuntimeIsExternalInit.cs`.
 
 `Diagnostics/BugReportEventRing.cs` holds the discrete-event window that backs `events.csv`;
@@ -145,6 +151,10 @@ see [[Bug Report System]] for what it records and why it is separate from the fl
 
 `Tests/GameApiContract.cs` is the assertion set for every reflective lookup the mod makes
 against the game's assemblies — see [[Building and Testing]].
+
+`Tools/SourceAudit.py` runs five offline checks over this source tree — `reflection`, `dead`,
+`duplication`, `perframe`, `subscriptions`. `Tools/BundleInspect.py` and `Tools/HudPreview.py` open
+the Knight bundle and render its art without launching the game.
 
 ## `Shade/Ai/` — the Shade AI
 

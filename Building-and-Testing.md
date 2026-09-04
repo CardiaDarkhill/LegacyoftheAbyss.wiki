@@ -104,6 +104,29 @@ dotnet build -c Release
 dotnet test -c Release
 ```
 
+Both must come back with **zero warnings**.
+
+`python Tools/SourceAudit.py` adds five offline checks over the source, none of which needs the
+game:
+
+| Check | Finds |
+| --- | --- |
+| `reflection` | Reflective lookups with no case in `Tests/GameApiContract.cs` |
+| `dead` | Declarations whose name appears nowhere else (interface members and Unity messages are the expected false positives) |
+| `duplication` | Repeated runs of normalised statements — two hand-written lists of the same thing |
+| `perframe` | Allocation-shaped lines inside `Update`/`LateUpdate`/`FixedUpdate`/`OnGUI` |
+| `subscriptions` | `+=` on an event with no matching `-=` anywhere |
+
+For unused private members the compiler is exact where `dead` is heuristic:
+`dotnet build -c Release -p:EnforceCodeStyleInBuild=true --no-incremental` turns on IDE0051 and
+IDE0052. Every Unity message handler is a false positive there, which is why it is off in the
+normal build.
+
+**Prove a new regression test fails without its fix**, then put the fix back. A test written
+against a setter that already declines to persist an unchanged value will pass without ever
+reaching the code it is meant to cover, and a pinning test can assert something the code never had
+to compute.
+
 See [[Contributing]] for the rest of the checklist.
 
 ## The game API contract
